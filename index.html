@@ -991,7 +991,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
           node("h2", {}, active ? "接着上次做" : canFocus ? "智能突击" : "本轮可测题已完成"),
           node("p", {}, description),
           node("div", { class: "hero-actions" }, heroAction,
-            action(state.study && !state.study.finished ? "继续背题" : "先看答案",
+            action(state.study && !state.study.finished ? "继续背题" : "直接背题",
               () => goto(state.study && !state.study.finished ? "flashcards" : "study"), "hero-outline"))),
         node("div", { class: "hero-graphic", "aria-hidden": "true" })),
       node("section", { "aria-label": "复习进度", class: "home-stats" },
