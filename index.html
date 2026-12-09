@@ -221,6 +221,9 @@ kbd { background: #fff; border: 1px solid var(--edge); border-radius: 4px; paddi
 .panel ul { padding-left: 20px; }
 .summary-actions { margin-top: 12px; }
 .study-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.study-quiz-actions { border-top: 1px solid var(--edge); padding-top: 12px; margin-bottom: 0; }
+.study-quiz-misses { margin-top: 16px; }
+.button[hidden] { display: none; }
 .form-fields { display: flex; flex-wrap: wrap; gap: 12px 18px; }
 .prefs-switch { margin-top: 10px; }
 .day-chart { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
@@ -334,6 +337,21 @@ kbd { background: #fff; border: 1px solid var(--edge); border-radius: 4px; paddi
 .empty { padding: 21px 0 3px; color: var(--muted); }
 .compact { margin-bottom: 12px; }
 .compact p { margin-top: 4px; }
+.random-form { display: grid; gap: 16px; }
+.random-choice { min-width: 0; margin: 0; padding: 0; border: 0; }
+.random-choice legend { margin: 0 0 6px; padding: 0; font-size: .93rem; font-weight: 650; }
+.random-choice > div { display: flex; gap: 6px; flex-wrap: wrap; }
+.random-choice label { position: relative; cursor: pointer; }
+.random-choice span {
+  display: grid; place-items: center; min-height: 44px; padding: 6px 14px;
+  border: 1px solid var(--edge); border-radius: 8px; font-size: .92rem;
+}
+.random-choice input:checked + span { color: var(--mint-ink); border-color: var(--mint-ink); background: var(--mint); font-weight: 700; }
+.random-choice input:focus-visible + span { outline: 3px solid #4c8371; outline-offset: 2px; }
+.random-form .random-custom { margin: 0; }
+.random-custom[hidden] { display: none; }
+.random-footer { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-top: 1px solid var(--edge); padding-top: 15px; }
+.random-footer .random-preview, .random-footer .button { margin: 0; }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -464,7 +482,7 @@ const Sprint = (() => {
   const distinctGap = 3;
   const validId = /^[a-z0-9_.:-]{1,128}$/i;
   const modeNames = {
-    focus: "智能突击", weak: "薄弱题复测", order: "顺序练习",
+    focus: "智能突击", weak: "薄弱题复测", order: "顺序练习", studyQuiz: "背题自测",
     random: "随机刷题", starred: "收藏练习", review: "错题重练", topic: "知识点练习",
   };
 
@@ -598,7 +616,7 @@ const Sprint = (() => {
     return { topics, priority, totals, mistakes };
   }
 
-  function shuffle(items, random) {
+  function shuffle(items, random = Math.random) {
     const shuffled = [...items];
     for (let index = shuffled.length - 1; index > 0; index--) {
       const swap = Math.floor(random() * (index + 1));
@@ -607,11 +625,16 @@ const Sprint = (() => {
     return shuffled;
   }
 
-  function planQueue(questions, stats, mode, { unseen = false, random = Math.random } = {}) {
+  function randomPool(questions, stats, { unseen = false, questionType = "all" } = {}) {
+    return questions.filter(q => (questionType === "all" || q.type === questionType) && (!unseen || !stats.has(q.id)));
+  }
+
+  function planQueue(questions, stats, mode, { unseen = false, questionType = "all", limit = null, random = Math.random } = {}) {
     if (["order", "starred", "review", "topic"].includes(mode)) return questions.map(q => q.id);
     if (mode === "random") {
-      const pool = unseen ? questions.filter(q => !stats.has(q.id)) : questions;
-      return shuffle(pool.map(q => q.id), random);
+      const pool = randomPool(questions, stats, { unseen, questionType });
+      if (limit !== null && (!Number.isSafeInteger(limit) || limit < 1)) return [];
+      return shuffle(pool.map(q => q.id), random).slice(0, limit ?? pool.length);
     }
     const weak = questions.filter(q => stats.get(q.id)?.weak)
       .sort((a, b) => stats.get(a.id).at - stats.get(b.id).at);
@@ -808,6 +831,7 @@ const Sprint = (() => {
   }
 
   return {
+    randomPool, shuffle,
     ROUND_SIZE, SPACING_MS, modeNames, validateBank, grade, getProgress, analyzeTopics,
     planQueue, planExam, appendRetry, migrateState, buildBackup, mergeBackup, mergeStarred,
   };
@@ -823,7 +847,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
   const main = document.getElementById("main");
   const routes = new Set([
     "home", "chapters", "weak", "starred", "search", "settings", "analysis", "practice", "summary",
-    "random", "study", "flashcards", "exam", "exam-taking", "exam-result",
+    "random", "study", "flashcards", "study-quiz", "study-result", "exam", "exam-taking", "exam-result",
   ]);
   let bank;
   let questionById = new Map();
@@ -861,7 +885,8 @@ if (typeof module !== "undefined") module.exports = Sprint;
   }
 
   function blankState() {
-    return { events: [], round: null, summary: null, study: null, starred: [], exam: null, settings: { ...defaultSettings } };
+    return { events: [], round: null, summary: null, study: null, studyByScope: {}, studyQuiz: null,
+      studyQuizResult: null, starred: [], exam: null, settings: { ...defaultSettings } };
   }
 
   function readState() {
@@ -886,7 +911,9 @@ if (typeof module !== "undefined") module.exports = Sprint;
       if (!encoded) return blankState();
       const saved = JSON.parse(encoded);
       if (!Array.isArray(saved?.events)) throw new Error("invalid state");
-      return { ...blankState(), ...saved, settings: { ...defaultSettings, ...saved.settings } };
+      const restored = { ...blankState(), ...saved, settings: { ...defaultSettings, ...saved.settings } };
+      if (restored.study) restored.studyByScope[restored.study.scope] = restored.study;
+      return restored;
     } catch {
       storageError = "浏览器无法读取已有进度。你仍可以做题，建议答完后立即导出备份。";
       return blankState();
@@ -999,7 +1026,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
       examCountdown(progress.size),
       node("h2", { class: "section-title" }, "练习模式"),
       node("section", { class: "actions", "aria-label": "练习模式" },
-        card("随机刷题", "打乱题目 · 可只刷未做题", () => goto("random"), "⤨"),
+        card("随机刷题", "随机 10 题 · 可选题型和题量", () => goto("random"), "⤨"),
         card("突击背题", "直接显示答案 · 可按章节或薄弱题背", () => goto("study"), "✓"),
         card("薄弱题复测", weak ? "可复测 " + due + " 道 · 共 " + weak + " 道" : "答错或不确定的题会收在这里",
           () => goto("weak"), "◎"),
@@ -1074,41 +1101,87 @@ if (typeof module !== "undefined") module.exports = Sprint;
   }
 
   function randomPicker() {
-    const unseen = bank.questions.length - stats().size;
+    const progress = stats();
     const active = state.round?.mode === "random" ? state.round : null;
+    const previous = active ?? (state.summary?.mode === "random" ? state.summary : null);
+    const previousLimit = previous ? previous.limit ?? null : 10;
+    const types = [["all", "不限题型"], ["single", "单选题"], ["multiple", "多选题"]];
+    const activeTypeLabel = types.find(([key]) => key === active?.questionType)?.[1] ?? "不限题型";
+
+    function choices(title, name, options, value) {
+      return node("fieldset", { class: "random-choice" }, node("legend", {}, title),
+        node("div", {}, ...options.map(([key, label]) => node("label", {},
+          node("input", { type: "radio", class: "sr-only", name, value: key, ...(key === value ? { checked: "" } : {}) }),
+          node("span", {}, label)))));
+    }
+
+    const custom = node("input", { id: "random-count", type: "number", min: 1, step: 1, inputmode: "numeric",
+      value: previousLimit ?? 10, required: "" });
+    const customField = node("label", { class: "field random-custom", for: "random-count" }, "输入题数", custom);
+    const preview = node("p", { class: "random-preview", role: "status" });
+    const submit = node("button", { type: "submit", class: "button primary" });
+    const form = node("form", { class: "panel random-form" },
+      choices("题型", "questionType", types, previous?.questionType ?? "all"),
+      choices("范围", "scope", [["all", "全部题目"], ["unseen", "只刷未做题"]], previous?.unseen ? "unseen" : "all"),
+      choices("每轮题量", "size", [["10", "10 题"], ["all", "刷完全部"], ["custom", "自定题量"]],
+        previousLimit === null ? "all" : previousLimit === 10 ? "10" : "custom"),
+      customField, node("div", { class: "random-footer" }, preview, submit));
+
+    function settings() {
+      const fields = form.elements;
+      const size = fields.namedItem("size").value;
+      return { questionType: fields.namedItem("questionType").value, unseen: fields.namedItem("scope").value === "unseen",
+        limit: size === "custom" ? custom.valueAsNumber : size === "10" ? 10 : null };
+    }
+
+    function update() {
+      const options = settings();
+      const available = Sprint.randomPool(bank.questions, progress, options).length;
+      const valid = options.limit === null || (Number.isSafeInteger(options.limit) && options.limit > 0);
+      const count = valid ? Math.min(options.limit ?? available, available) : 0;
+      customField.hidden = form.elements.namedItem("size").value !== "custom";
+      custom.disabled = customField.hidden;
+      submit.disabled = !count;
+      preview.textContent = !available ? "这个范围已没有可抽的题，可以更换范围或题型。"
+        : valid ? "范围内有 " + available + " 道，本轮抽 " + count + " 道。" : "请输入大于 0 的整数。";
+      submit.textContent = count ? (active ? "重新抽 " : "随机抽 ") + count + " 题" : "开始随机刷题";
+    }
+
+    form.addEventListener("input", update);
+    form.addEventListener("change", update);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!submit.disabled) start("random", settings());
+    });
+    update();
     return [
-      page("随机刷题", "每轮打乱题目顺序，保留老师原题的选项顺序。"),
+      page("随机刷题", "每轮抽题不重复，选项按老师原题排列。"),
       active ? node("section", { class: "panel compact" }, node("h2", {}, "继续随机刷题"),
-        node("p", {}, "上次做到第 " + (active.index + 1) + " / " + active.queue.length + " 题"),
+        node("p", {}, activeTypeLabel + " · " +
+          (active.unseen ? "只刷未做题" : "全部题目") + " · 第 " + (active.index + 1) + " / " + active.queue.length + " 题"),
         action("继续随机刷题", () => goto("practice"))) : null,
-      node("section", { class: "actions setup-actions" },
-        card("随机刷全部", "全部 " + bank.questions.length + " 道，顺序随机", () => start("random"), "⤨"),
-        node("button", {
-          type: "button", class: "action-card", onclick: () => start("random", { unseen: true }),
-          ...(!unseen && !active?.unseen ? { disabled: "" } : {}),
-        }, node("span", { class: "mode-symbol", "aria-hidden": "true" }, "＋"),
-        node("div", {}, node("strong", {}, "只刷未做过的"), node("span", {}, "剩余 " + unseen + " 道")))),
+      form,
     ];
   }
 
-  function start(mode, { chapter = null, unseen = false, ids = null, topic = null } = {}) {
+  function start(mode, { chapter = null, unseen = false, ids = null, topic = null, questionType = "all", limit = null } = {}) {
     const active = state.round;
     const sameQuestions = !ids || active?.queue.length === ids.length && ids.every((id, index) => active.queue[index] === id);
-    if (active?.mode === mode && active.chapter === chapter && Boolean(active.unseen) === unseen &&
+    if (mode !== "random" && active?.mode === mode && active.chapter === chapter && Boolean(active.unseen) === unseen &&
         (active.topic ?? null) === topic && sameQuestions) {
       goto("practice");
       return;
     }
     const candidates = ids ? ids.map(id => questionById.get(id)) : chapter ? chapterGroups().get(chapter)
       : mode === "starred" ? bank.questions.filter(q => state.starred.includes(q.id)) : bank.questions;
-    const queue = Sprint.planQueue(candidates, stats(), mode, { unseen });
+    const queue = Sprint.planQueue(candidates, stats(), mode, { unseen, questionType, limit });
     if (!queue.length) {
-      message = "暂无可复测的题目，可以做章节练习。";
+      message = mode === "random" ? "这个范围已没有可抽的题，可以更换范围或题型。" : "暂无可复测的题目，可以做章节练习。";
       render();
       return;
     }
     if (state.round && !window.confirm("开始新一轮练习？当前作答记录会保留，未交的这道题会结束。")) return;
-    state.round = { id: newId(), mode, chapter, unseen, topic, queue, initial: queue.length,
+    state.round = { id: newId(), mode, chapter, unseen, topic, ...(mode === "random" ? { questionType, limit } : {}), queue, initial: queue.length,
       index: 0, selected: [], unsure: false, drafts: {} };
     state.summary = null;
     save();
@@ -1162,9 +1235,9 @@ if (typeof module !== "undefined") module.exports = Sprint;
     }));
   }
 
-  function answerDetails(question, { removable = true, selected, compact = false } = {}) {
+  function answerDetails(question, { removable = true, selected, compact = false, status = "" } = {}) {
     return node("details", { class: compact ? "answer-details compact-answer" : "answer-details" },
-      node("summary", {}, compact ? node("span", { class: "answer-stem" }, question.stem) : question.stem),
+      node("summary", {}, compact ? node("span", { class: "answer-stem" }, status ? status + " · " : "", question.stem) : question.stem),
       node("div", { class: "answer-content" },
         node("div", { class: "question-meta" }, node("span", { class: "tag" }, question.type === "multiple" ? "多选题" : "单选题"),
           node("span", {}, [question.chapter, questionTopic(question.id)].filter(Boolean).join(" · ")),
@@ -1207,34 +1280,56 @@ if (typeof module !== "undefined") module.exports = Sprint;
       node("div", { class: "search-box" }, searchInput), description, results];
   }
 
+  function studyScopeName(scope) {
+    return scope === "all" ? "全部题目" : scope === "weak" ? "薄弱题" : scope;
+  }
+
   function studyPicker() {
     const active = state.study && !state.study.finished ? state.study : null;
     const { weak } = counts(stats());
-    const scope = node("select", { id: "study-scope" },
-      node("option", { value: "all" }, "全部题目 · " + bank.questions.length + " 道"),
-      node("option", { value: "weak", ...(!weak ? { disabled: "" } : {}) }, "只背薄弱题 · " + weak + " 道"),
-      ...[...chapterGroups()].map(([chapter, items]) => node("option", { value: chapter }, chapter + " · " + items.length + " 道")));
+    const scopes = [["all", bank.questions.length], ["weak", weak],
+      ...[...chapterGroups()].map(([chapter, items]) => [chapter, items.length])];
+    const countsByScope = new Map(scopes);
+    const scope = node("select", { id: "study-scope" }, ...scopes.map(([id, count]) => {
+      const saved = state.studyByScope[id];
+      const label = saved?.finished ? "已背完" : saved ? "从第 " + (saved.index + 1) + " 题继续" : count + " 道";
+      return node("option", { value: id, ...(!count && !saved ? { disabled: "" } : {}) },
+        studyScopeName(id) + " · " + label);
+    }));
+    scope.value = state.study?.scope ?? "all";
+    const open = action("开始背题", () => startStudy(scope.value));
+    const completed = action("查看已背完的题组", () => returnToStudy(scope.value), "secondary");
+    function updateScope() {
+      const saved = state.studyByScope[scope.value];
+      open.textContent = saved ? saved.finished ? "从头再背" : "继续这个范围" : "开始背题";
+      open.disabled = !countsByScope.get(scope.value) && (!saved || saved.finished);
+      completed.hidden = !saved?.finished;
+    }
+    scope.addEventListener("change", updateScope);
+    updateScope();
     return [
-      page("突击背题", "打开即见正确答案。快速过一遍，再切到随机刷题或智能突击。"),
+      page("突击背题", "直接看正确答案，随时自测刚背过的题。"),
       active ? node("section", { class: "panel compact" }, node("h2", {}, "继续背题"),
-        node("p", {}, "上次背到第 " + (active.index + 1) + " / " + active.queue.length + " 题"),
+        node("p", {}, studyScopeName(active.scope) + " · 第 " + (active.index + 1) + " / " + active.queue.length + " 题"),
         action("继续背题", () => goto("flashcards"))) : null,
       node("section", { class: "panel" }, node("h2", {}, "选择背题范围"),
         node("label", { class: "field", for: "study-scope" }, "题目范围", scope),
-        action("开始背题", () => startStudy(scope.value), active ? "secondary" : "primary")),
+        open, completed),
     ];
   }
 
   function startStudy(scope) {
-    if (state.study?.scope === scope && !state.study.finished) {
-      goto("flashcards");
+    const saved = state.studyByScope[scope];
+    if (saved && !saved.finished) {
+      returnToStudy(scope);
       return;
     }
     const progress = scope === "weak" ? stats() : null;
     const pool = scope === "all" ? bank.questions : progress
       ? bank.questions.filter(q => progress.get(q.id)?.weak) : chapterGroups().get(scope);
     if (!pool?.length) return;
-    state.study = { scope, queue: pool.map(q => q.id), index: 0, finished: false };
+    state.study = { scope, queue: pool.map(q => q.id), index: 0, finished: false, recent: [] };
+    state.studyByScope[scope] = state.study;
     save();
     goto("flashcards");
   }
@@ -1249,18 +1344,39 @@ if (typeof module !== "undefined") module.exports = Sprint;
     goto("flashcards");
   }
 
+  function studyQuizActions(study) {
+    const quiz = state.studyQuiz?.scope === study.scope ? state.studyQuiz : null;
+    const recent = study.recent;
+    const sameGroup = quiz && quiz.queue.length === recent.length && recent.every(id => quiz.queue.includes(id));
+    return [
+      quiz ? action("继续上次自测", () => goto("study-quiz"), "secondary") : null,
+      recent.length && !sameGroup ? action("自测刚背的 " + recent.length + " 题", () => startStudyQuiz(study),
+        study.finished ? "primary" : "secondary") : null,
+    ];
+  }
+
   function flashcards() {
     const study = state.study;
     if (!study) return studyPicker();
-    if (study.finished) return [
-      page("这轮背完了", "已浏览 " + study.queue.length + " 道题。"),
-      node("div", { class: "study-actions" }, action("去随机刷题", () => goto("random")),
-        action("再背一轮", () => goto("study"), "secondary")),
-    ];
-    const question = questionById.get(study.queue[study.index]);
+    if (study.finished) {
+      study.recent ??= study.queue.slice(-10);
+      return [
+        page("这轮背完了", studyScopeName(study.scope) + " · 已浏览 " + study.queue.length + " 道题"),
+        node("div", { class: "study-actions" }, ...studyQuizActions(study),
+          action("选择背题范围", () => goto("study"), "secondary"),
+          action("去随机刷题", () => goto("random"), "plain")),
+      ];
+    }
+    const id = study.queue[study.index];
+    const question = questionById.get(id);
+    const recent = study.recent ?? [];
+    if (recent.at(-1) !== id) {
+      study.recent = [...recent.filter(previous => previous !== id), id].slice(-10);
+      save();
+    }
     return [node("div", { class: "session" },
       node("header", { class: "session-top" },
-        node("strong", {}, "突击背题"), node("span", { class: "session-count" }, (study.index + 1) + " / " + study.queue.length),
+        node("strong", {}, studyScopeName(study.scope)), node("span", { class: "session-count" }, (study.index + 1) + " / " + study.queue.length),
         action("保存并返回", () => goto("home"), "plain")),
       node("progress", { max: study.queue.length, value: study.index + 1, "aria-label": "背题进度" }),
       node("article", { class: "question" }, ...questionHeading(question, null, { showTopic: true }),
@@ -1269,13 +1385,39 @@ if (typeof module !== "undefined") module.exports = Sprint;
         node("details", { class: "source-detail" }, node("summary", {}, "展开原题全部选项"), readingOptions(question)),
         node("div", { class: "question-controls" },
           action("上一题", () => moveStudy(-1), "secondary", study.index === 0),
-          action(study.index + 1 === study.queue.length ? "完成背题" : "下一题", () => moveStudy(1)))),
+          action(study.index + 1 === study.queue.length ? "完成背题" : "下一题", () => moveStudy(1))),
+        node("div", { class: "study-actions study-quiz-actions" }, ...studyQuizActions(study),
+          action("切换范围", () => goto("study"), "plain"))),
       node("p", { class: "keyboard-tip" }, node("kbd", {}, "←"), " 上一题　", node("kbd", {}, "Enter / →"), " 下一题"))];
   }
 
+  function startStudyQuiz(study, ids = study.recent) {
+    if (!ids?.length) return;
+    const active = state.studyQuiz;
+    if (active?.scope === study.scope && active.queue.length === ids.length && ids.every(id => active.queue.includes(id))) {
+      goto("study-quiz");
+      return;
+    }
+    if (active && !window.confirm("开始新的背题自测？上次自测已提交的作答会保留。")) return;
+    state.studyQuiz = { id: newId(), mode: "studyQuiz", scope: study.scope, queue: Sprint.shuffle(ids),
+      initial: ids.length, index: 0, selected: [], unsure: false, drafts: {} };
+    save();
+    goto("study-quiz");
+  }
+
+  function returnToStudy(scope) {
+    const study = state.studyByScope[scope];
+    if (!study) { goto("study"); return; }
+    state.study = study;
+    save();
+    goto("flashcards");
+  }
+
+  function practiceRound() { return screen === "study-quiz" ? state.studyQuiz : state.round; }
+
   function attemptId(round) { return round.id + "." + (round.slots?.[round.index] ?? round.index); }
 
-  function currentAttempt() { return state.events.find(event => event.id === attemptId(state.round)); }
+  function currentAttempt() { return state.events.find(event => event.id === attemptId(practiceRound())); }
 
   function roundAttempts(round) {
     const prefix = round.id + ".";
@@ -1322,7 +1464,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
   }
 
   function goToQuestion(index) {
-    const round = state.round;
+    const round = practiceRound();
     if (index < 0 || index >= round.queue.length || index === round.index) return;
     const drafts = round.drafts ??= {};
     if (!currentAttempt() && (round.selected.length > 0 || round.unsure)) {
@@ -1338,7 +1480,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
   }
 
   function select(key) {
-    const round = state.round;
+    const round = practiceRound();
     if (currentAttempt()) return;
     const question = questionById.get(round.queue[round.index]);
     if (question.type === "single") {
@@ -1354,7 +1496,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
   }
 
   function submit() {
-    const round = state.round;
+    const round = practiceRound();
     if (!round.selected.length || currentAttempt()) return;
     const previous = state.events.at(-1)?.at ?? 0;
     state.events.push({
@@ -1370,13 +1512,13 @@ if (typeof module !== "undefined") module.exports = Sprint;
     if (state.settings.autoNext && !round.unsure && Sprint.grade(question, round.selected).correct) {
       const id = attemptId(round);
       window.setTimeout(() => {
-        if (screen === "practice" && state.round && attemptId(state.round) === id) advance();
+        if (["practice", "study-quiz"].includes(screen) && practiceRound() && attemptId(practiceRound()) === id) advance();
       }, 600);
     }
   }
 
   function advance() {
-    const round = state.round;
+    const round = practiceRound();
     if (!currentAttempt()) return;
     const attempts = roundAttempts(round);
     for (let offset = 1; offset < round.queue.length; offset++) {
@@ -1390,6 +1532,13 @@ if (typeof module !== "undefined") module.exports = Sprint;
       goToQuestion(round.queue.length - 1);
       return;
     }
+    if (round.mode === "studyQuiz") {
+      state.studyQuizResult = round;
+      state.studyQuiz = null;
+      save();
+      goto("study-result");
+      return;
+    }
     state.summary = round;
     state.round = null;
     save();
@@ -1397,7 +1546,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
   }
 
   function practice() {
-    const round = state.round;
+    const round = practiceRound();
     if (!round || !questionById.has(round.queue[round.index])) return home();
     const question = questionById.get(round.queue[round.index]);
     const event = currentAttempt();
@@ -1441,7 +1590,8 @@ if (typeof module !== "undefined") module.exports = Sprint;
     return [node("div", { class: "session" },
       node("header", { class: "session-top" },
         node("strong", {}, label), node("span", { class: "session-count" }, (round.index + 1) + " / " + round.queue.length),
-        action("保存并返回", () => goto("home"), "plain")),
+        round.mode === "studyQuiz" ? action("返回背题", () => returnToStudy(round.scope), "plain")
+          : action("保存并返回", () => goto("home"), "plain")),
       node("progress", { max: round.queue.length, value: attempts.size, "aria-label": "本轮进度" }),
       node("article", { class: "question" },
         ...questionHeading(question, round.index >= round.initial ? "间隔回测" : null,
@@ -1457,13 +1607,37 @@ if (typeof module !== "undefined") module.exports = Sprint;
         result && source ? node("details", { class: "source-detail" }, node("summary", {}, "查看题目来源"),
           node("p", {}, source.file + " · " + question.chapter + " · " +
             (source.sectionType === "single" ? "单选区" : "多选区") + "第 " + source.number + " 题")) : null),
-      questionMap(round.queue, round.index, "practice", (index, qid) => {
+      questionMap(round.queue, round.index, screen, (index, qid) => {
         const event = attempts.get(index);
         if (!event) return "open";
         return Sprint.grade(questionById.get(qid), event.selected).correct && !event.unsure ? "correct" : "weak";
       }, goToQuestion),
       node("p", { class: "keyboard-tip" }, node("kbd", {}, "A–E"), " 选项　",
         node("kbd", {}, "Enter"), " 提交 / 下一题　", node("kbd", {}, "← →"), " 切题　", node("kbd", {}, "S"), " 收藏"))];
+  }
+
+  function studyQuizResult() {
+    const quiz = state.studyQuizResult;
+    const answers = [...roundAttempts(quiz).values()];
+    const missed = answers.filter(event => !Sprint.grade(questionById.get(event.qid), event.selected).correct);
+    const unsure = answers.filter(event => event.unsure && Sprint.grade(questionById.get(event.qid), event.selected).correct);
+    const again = [...missed, ...unsure];
+    const study = state.studyByScope[quiz.scope];
+    return [
+      page("背题自测完成", studyScopeName(quiz.scope)),
+      node("div", { class: "round-stats" }, stat("确定答对", answers.length - again.length, answers.length),
+        stat("答错", missed.length), stat("答对但没把握", unsure.length)),
+      node("div", { class: "summary-actions" },
+        action(study?.finished ? "选择背题范围" : "继续背题",
+          () => study?.finished ? goto("study") : returnToStudy(quiz.scope)),
+        again.length && study ? action("再测这 " + again.length + " 道", () => startStudyQuiz(study, again.map(e => e.qid)), "secondary") : null),
+      again.length ? node("section", { class: "panel study-quiz-misses" }, node("h2", {}, "还要再背的题"),
+        ...again.map(event => {
+          const question = questionById.get(event.qid);
+          const status = Sprint.grade(question, event.selected).correct ? "不确定" : "答错";
+          return answerDetails(question, { selected: event.selected, compact: true, status });
+        })) : null,
+    ];
   }
 
   function roundSummary() {
@@ -1852,10 +2026,12 @@ if (typeof module !== "undefined") module.exports = Sprint;
     const missingRound = route === "practice" && !state.round;
     const missingSummary = route === "summary" && !state.summary;
     const missingStudy = route === "flashcards" && !state.study;
+    const missingStudyQuiz = (route === "study-quiz" && !state.studyQuiz) || (route === "study-result" && !state.studyQuizResult);
     const missingExam = route === "exam-taking" && (!state.exam || state.exam.finished);
-    screen = missingRound || missingSummary ? "home" : missingStudy ? "study" : missingExam ? "exam" : route;
+    screen = missingRound || missingSummary ? "home" : missingStudy || missingStudyQuiz ? "study" : missingExam ? "exam" : route;
     const views = { home, chapters, weak: weakList, practice, summary: roundSummary, settings: settingsPage, analysis: analysisPage,
       starred: starredList, search: searchPage, random: randomPicker, study: studyPicker, flashcards,
+      "study-quiz": practice, "study-result": studyQuizResult,
       exam: examPicker, "exam-taking": examTaking, "exam-result": examResult };
     for (const item of document.querySelectorAll("button[data-nav]")) {
       if (item.dataset.nav === screen) item.setAttribute("aria-current", "page");
@@ -1914,11 +2090,12 @@ if (typeof module !== "undefined") module.exports = Sprint;
         }
         return;
       }
-      if (screen !== "practice") return;
-      const question = questionById.get(state.round.queue[state.round.index]);
+      if (screen !== "practice" && screen !== "study-quiz") return;
+      const round = practiceRound();
+      const question = questionById.get(round.queue[round.index]);
       if (direction) {
         event.preventDefault();
-        goToQuestion(state.round.index + direction);
+        goToQuestion(round.index + direction);
       } else if (key === "S") {
         event.preventDefault();
         main.querySelector(".star-button")?.click();
