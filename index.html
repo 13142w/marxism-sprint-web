@@ -353,6 +353,98 @@ kbd { background: #fff; border: 1px solid var(--edge); border-radius: 4px; paddi
 .random-footer { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-top: 1px solid var(--edge); padding-top: 15px; }
 .random-footer .random-preview, .random-footer .button { margin: 0; }
 
+
+/* A short round and a timed plan share the same starting point. */
+.cram-entry {
+  position: relative; align-self: center; margin: 24px 28px 24px 14px; padding-left: 26px;
+  border-left: 1px solid #ffffff36; z-index: 1;
+}
+.cram-entry h2 { margin: 0 0 12px; font-size: 1.08rem; color: #eef6e3; }
+.time-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.time-choices .button { min-width: 0; padding-inline: 6px; font-variant-numeric: tabular-nums; }
+.time-choices [aria-pressed="true"] { color: var(--mint-ink); border-color: var(--forest); background: var(--mint); }
+.hero .time-choices { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.hero .time-choices .button { background: #102e2480; border-color: #85a798; }
+.hero .time-choices .button:hover { background: #ffffff21; }
+.button.hero-link { min-height: 36px; background: transparent; color: #d6e8dc; font-size: .85rem; padding: 6px 0 0; }
+.button.hero-link:hover { text-decoration: underline; }
+.cram-plan, .stage-results { margin-top: 16px; }
+.cram-plan ol, .stage-results { list-style: none; padding: 0; }
+.cram-plan li, .stage-results li {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 15px;
+  border-bottom: 1px solid var(--edge); padding-block: 14px; color: var(--muted);
+}
+.cram-plan li strong, .stage-results strong { color: var(--ink); margin-right: auto; }
+.cram-plan li span:first-child { border-left: 3px solid var(--forest); padding-left: 10px; min-width: 5.2rem; }
+.cram-plan p { font-size: .9rem; }
+.cram-bar {
+  max-width: 830px; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center;
+  margin: 0 auto 10px; padding: 5px 10px 5px 16px; background: var(--mint); border-radius: 12px;
+}
+.cram-remaining { display: flex; gap: 10px; align-items: center; margin-right: auto; color: var(--mint-ink); font-size: .9rem; }
+.cram-remaining strong { font-size: 1.27rem; font-variant-numeric: tabular-nums; }
+.cram-bar .button { font-size: .88rem; min-height: 40px; }
+.session-top { flex-wrap: wrap; row-gap: 0; }
+.session-count { white-space: nowrap; }
+.study-shortcuts { margin-bottom: 16px; }
+.study-mark-hint { align-self: center; font-size: .92rem; color: var(--muted); padding: 10px 14px; }
+.study-settings { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 10px; }
+.study-settings .unsure, .shuffle-switch { font-size: .9rem; }
+.field { min-width: 0; grid-template-columns: minmax(0,1fr); }
+.field select, .reading-toolbar select {
+  appearance: none; padding-right: 33px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: right 16px center, right 11px center;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+.reading-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: -6px 0 4px; }
+.reading-toolbar .button { min-height: 40px; font-size: .88rem; padding: 5px 8px; }
+.reading-toolbar .button[aria-pressed="true"] { background: var(--mint); }
+.reading-toolbar select {
+  border: 1px solid var(--edge); border-radius: 8px; background-color: var(--card); color: var(--ink);
+  min-height: 38px; padding-left: 10px; font-size: .88rem;
+}
+.swipe-help { display: none; margin-left: auto; color: var(--muted); font-size: .82rem; }
+.flip-progress { height: 3px; background: var(--edge); border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
+.flip-progress i { display: block; height: 100%; transform-origin: left; background: var(--forest); animation: flip linear forwards; }
+@keyframes flip { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.reading-card { touch-action: pan-y pinch-zoom; }
+.reading-card summary { cursor: pointer; padding: 6px 0; }
+.memory-marks { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 15px; }
+.mark-known { background: var(--mint); color: var(--mint-ink); }
+.mark-unsure { background: var(--mist); color: var(--rust); }
+.memory-marks .button:hover { border-color: currentColor; }
+.memory-marks .button { padding-inline: 6px; }
+.speed-tip { padding: 11px 14px; background: var(--mint); color: var(--mint-ink); border-radius: 9px; margin-bottom: 13px; }
+.speed-tip strong { display: inline-block; margin-right: 12px; }
+.speed-tip span { overflow-wrap: anywhere; }
+.speed-tip.exclude { background: var(--mist); color: var(--rust); }
+.study-quiz-actions { margin-top: 16px; }
+.study-quiz-actions .study-actions { margin: 0; }
+.quiz-reminder { background: var(--mint); color: var(--mint-ink); padding: 14px; border-radius: 10px; border: 0; }
+.quiz-reminder strong { display: block; margin-bottom: 10px; }
+.compare-tools { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; margin-bottom: 15px; }
+.compare-tools strong { margin-right: auto; }
+.contrast-card { background: var(--card); border-radius: 12px; border: 1px solid var(--edge); margin-top: 9px; }
+.contrast-card > summary { color: var(--forest); cursor: pointer; font-weight: 700; padding: 13px 16px; overflow-wrap: anywhere; }
+.contrast-card > .button { margin: 0 14px 14px; }
+.contrast-grid { display: grid; gap: 8px; padding: 0 14px 14px; }
+.contrast-example {
+  display: flex; gap: 14px; align-items: baseline; background: var(--mint); border-radius: 9px;
+  padding: 13px; line-height: 1.65; overflow-wrap: anywhere;
+}
+.contrast-example > strong { color: var(--mint-ink); white-space: nowrap; }
+.contrast-example.exclude { background: var(--mist); }
+.contrast-example.exclude > strong { color: var(--rust); }
+.contrast-answer { font-size: .91rem; margin-top: 6px; }
+.contrast-example small { color: var(--muted); display: block; margin-top: 4px; }
+mark { padding: 1px 3px; border-radius: 3px; background: #f7df94; color: #413110; font-weight: 700; }
+.related-contrasts { margin-top: 14px; }
+.related-contrasts h2 { font-size: .94rem; }
+.related-contrasts .contrast-card > summary { padding: 10px 12px; }
+@media (pointer: coarse) { .swipe-help { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .flip-progress i { animation-timing-function: steps(5); } }
+
 :root[data-theme="dark"] {
   color-scheme: dark;
   --ink: #e4eee7;
@@ -447,6 +539,47 @@ kbd { background: #fff; border: 1px solid var(--edge); border-radius: 4px; paddi
   .action-card .mode-symbol { display: none; }
 }
 
+@media (min-width: 721px) and (max-width: 990px) {
+  .hero { grid-template-columns: 1fr minmax(200px, .7fr); }
+  .cram-entry { margin-inline: 10px 15px; padding-left: 14px; }
+  .hero-copy { padding-left: 18px; }
+  .hero-actions .button, .time-choices .button { padding-inline: 6px; font-size: .88rem; }
+}
+@media (max-width: 940px) {
+  .study-shortcuts > :last-child { grid-column: 1 / -1; }
+  .study-mark-hint { padding: 4px; }
+}
+@media (max-width: 720px) {
+  .cram-entry { margin: 0 18px; padding: 13px 0 17px; border: 0; border-top: 1px solid #ffffff36; }
+  .cram-entry h2 { font-size: .92rem; margin-bottom: 9px; }
+  .hero .time-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .time-choices { gap: 6px; }
+  .time-choices .button { padding: 6px 1px; min-height: 42px; font-size: clamp(13px, 3.6vw, .92rem); }
+  .cram-bar { padding: 4px 8px 4px 12px; gap: 0; }
+  .cram-bar .button { padding-inline: 5px; font-size: .81rem; }
+  .cram-remaining { gap: 7px; font-size: .82rem; }
+  .cram-remaining strong { font-size: 1rem; }
+  .cram-plan li { gap: 4px 9px; font-size: .88rem; }
+  .cram-plan li span:first-child { min-width: 0; padding-left: 6px; }
+  .session-top { column-gap: 8px; }
+  .session-top .button { padding-inline: 3px; font-size: .86rem; }
+  .contrast-grid { padding: 0 9px 9px; }
+  .contrast-example { display: block; padding: 10px; }
+  .contrast-example > strong { display: block; margin-bottom: 3px; }
+  .study-quiz-actions .button, .question-controls .button, .hero-actions .button { padding-inline: 10px; }
+  .study-quiz-actions .study-actions { gap: 4px; }
+  .question-controls { gap: 6px; }
+  .question-controls .primary { min-width: 90px; }
+}
+@media (max-width: 365px) {
+  .hero-copy { padding: 16px 14px; }
+  .hero-actions .button { flex: 1; padding-inline: 3px; }
+  .cram-entry { margin-inline: 14px; }
+  .swipe-help { font-size: 12px; }
+  .cram-remaining { flex-basis: 100%; margin-top: 4px; }
+  .cram-bar .button:last-child { margin-left: auto; }
+}
+
 </style>
 </head>
 <body>
@@ -484,7 +617,59 @@ const Sprint = (() => {
   const modeNames = {
     focus: "智能突击", weak: "薄弱题复测", order: "顺序练习", studyQuiz: "背题自测",
     random: "随机刷题", starred: "收藏练习", review: "错题重练", topic: "知识点练习",
+    compare: "易混题练习", cram: "考前冲刺",
   };
+
+  // Only the quoted part of each original stem is highlighted. The answer always comes from the bank.
+  const contrastTerms = {
+    "c0-s-001": "千年思想家", "c0-s-005": "阶级属性", "c0-s-008": "广义",
+    "c0-s-010": "三个组成部分", "c0-s-015": "发展和完善", "c0-s-017": "世界观和方法论",
+    "c0-s-018": "根本方法", "c0-m-007": "代表性人物", "c0-m-010": "最重要的理论贡献",
+    "c1-s-004": "惠能关于运动的基本观点", "c1-s-015": "人的发展的空间",
+    "c1-s-025": "第二个方面", "c1-s-029": "完整概括和论证", "c1-s-030": "不能两次",
+    "c1-s-054": "只见树木，不见森林", "c1-s-055": "殃及池鱼", "c1-s-059": "道路是曲折的",
+    "c1-m-013": "了解大自然如何工作", "c1-m-017": "矛盾同一性", "c1-m-025": "物质和运动的关系",
+    "c1-m-037": "致使村民中大多数人患有呼吸道疾病和皮肤病", "c1-m-038": "矛盾特殊性",
+    "c2-s-019": "价值关系", "c2-s-022": "认识的本质", "c2-s-037": "非常有限的范围",
+    "c3-s-005": "社会存在和社会意识", "c3-s-015": "最基本原理", "c3-s-032": "根本动力",
+    "c3-s-033": "根本尺度", "c3-s-037": "谁是历史创造者",
+    "c4-s-009": "价值的实体", "c4-s-014": "人与自然", "c4-s-016": "物质承担者",
+    "c4-s-019": "本质因素", "c4-s-026": "必须借助于", "c4-s-028": "用于生产的棉花",
+    "c4-s-030": "资本积累的源泉", "c4-s-035": "表现形式", "c4-s-039": "基本矛盾",
+    "c4-m-007": "商品的二因素", "c4-m-009": "劳动二重性", "c4-m-012": "各种矛盾",
+    "c4-m-015": "内容和要求", "c5-s-003": "高级形式", "c5-s-004": "主要承担者和推动者",
+    "c5-s-011": "主要形式", "c5-s-013": "占统治地位", "c5-m-028": "主要形式",
+  };
+
+  function contrastIndex(questions) {
+    const groups = new Map();
+    for (const q of questions) {
+      for (const option of q.options) {
+        if (!groups.has(option.text)) groups.set(option.text, []);
+        groups.get(option.text).push({ question: q, correct: q.answer.includes(option.key), key: option.key });
+      }
+    }
+    const byId = new Map();
+    const pairs = [];
+    for (const [text, rows] of groups) {
+      if (!rows.some(row => row.correct) || !rows.some(row => !row.correct)) continue;
+      const pair = { text, rows: rows.sort((a, b) => Number(b.correct) - Number(a.correct)) };
+      pairs.push(pair);
+      for (const { question } of rows) {
+        if (!byId.has(question.id)) byId.set(question.id, []);
+        byId.get(question.id).push(pair);
+      }
+    }
+    return { byId, pairs };
+  }
+
+  function memoryTip(q) {
+    if (q.type !== "multiple") return null;
+    const excluded = q.options.filter(option => !q.answer.includes(option.key));
+    if (excluded.length === 0) return { title: "全部选中", text: q.options.length + " 个选项都正确" };
+    if (excluded.length === 1) return { title: "只排除 " + excluded[0].key, text: excluded[0].text };
+    return { title: "记住这 " + q.answer.length + " 项", text: q.answer.join("、") };
+  }
 
   function validateBank(value) {
     if (value?.version !== 1 || !validId.test(value.id) ||
@@ -625,12 +810,33 @@ const Sprint = (() => {
     return shuffled;
   }
 
+  function optionOrders(questions, random = Math.random) {
+    return questions.map(q => {
+      const original = q.options.map(option => option.key);
+      const order = shuffle(original, random);
+      if (order.every((key, i) => key === original[i])) order.push(order.shift());
+      return order.join("");
+    });
+  }
+
+  // Selections, drafts and history always use the original Word keys.
+  function optionRows(q, order) {
+    return q.options.map(({ key }, index) => {
+      const option = order ? q.options.find(item => item.key === order[index]) : q.options[index];
+      return { key, original: option.key, text: option.text };
+    });
+  }
+
+  function displayKeys(rows, originalKeys) {
+    return rows.filter(row => originalKeys.includes(row.original)).map(row => row.key);
+  }
+
   function randomPool(questions, stats, { unseen = false, questionType = "all" } = {}) {
     return questions.filter(q => (questionType === "all" || q.type === questionType) && (!unseen || !stats.has(q.id)));
   }
 
   function planQueue(questions, stats, mode, { unseen = false, questionType = "all", limit = null, random = Math.random } = {}) {
-    if (["order", "starred", "review", "topic"].includes(mode)) return questions.map(q => q.id);
+    if (["order", "starred", "review", "topic", "compare"].includes(mode)) return questions.map(q => q.id);
     if (mode === "random") {
       const pool = randomPool(questions, stats, { unseen, questionType });
       if (limit !== null && (!Number.isSafeInteger(limit) || limit < 1)) return [];
@@ -674,6 +880,58 @@ const Sprint = (() => {
       ...shuffle(singles, random).slice(0, singleCount),
       ...shuffle(multiples, random).slice(0, size - singleCount),
     ].map(q => q.id);
+  }
+
+  const cramPlans = {
+    10: [["weak", "高频错题", 5], ["contrast", "易混题辨析", 5]],
+    30: [["topics", "薄弱知识点", 16], ["speed", "多选速背", 14]],
+    60: [["weak", "薄弱题复测", 15], ["new", "未做题查漏", 25], ["mix", "综合抽测", 20]],
+    180: [["topics", "薄弱知识点", 50], ["new", "全章查漏", 70], ["exam", "模拟考试", 60]],
+  };
+
+  // Use recent active time only. A small prior keeps the first very fast answer from dominating.
+  function timePerItem(samples, reading = false) {
+    const base = reading ? 8 : 25;
+    const times = (samples ?? []).slice(-20);
+    return (times.reduce((sum, value) => sum + value, 0) + 3 * base) / (times.length + 3);
+  }
+
+  function cramSize(seconds, pace, available) {
+    return Math.min(available, Math.max(1, Math.round(seconds / pace)));
+  }
+
+  function cramPool(bank, progress, events, memory, contrasts, kind, used, random = Math.random) {
+    const missed = new Map();
+    const questions = new Map(bank.questions.map(q => [q.id, q]));
+    for (const event of events) {
+      const q = questions.get(event.qid);
+      if (q && !grade(q, event.selected).correct) missed.set(q.id, (missed.get(q.id) ?? 0) + 1);
+    }
+    const topics = new Map();
+    const weights = new Map();
+    for (const q of bank.questions) {
+      const status = progress.get(q.id);
+      const difficulty = status?.weak ? 10 + (missed.get(q.id) ?? 0) * 3 + Number(status.due) : 0;
+      const weight = difficulty + (memory[q.id]?.known === false ? 6 : 0);
+      const topic = bank.topicByQuestion[q.id];
+      topics.set(topic, (topics.get(topic) ?? 0) + weight);
+      weights.set(q.id, weight);
+    }
+    let pool = bank.questions;
+    if (kind === "contrast") pool = pool.filter(q => contrasts.byId.has(q.id));
+    if (kind === "speed") pool = pool.filter(q => q.type === "multiple");
+    const fresh = pool.filter(q => !used.has(q.id));
+    if (fresh.length) pool = fresh;
+    const score = q => {
+      const weakness = weights.get(q.id);
+      const unseen = progress.has(q.id) ? 0 : 1;
+      if (kind === "mix" || kind === "exam") return 0;
+      if (kind === "new") return unseen * 10000 + weakness;
+      if (kind === "topics") return (topics.get(bank.topicByQuestion[q.id]) ?? 0) + weakness + unseen;
+      if (kind === "speed") return weakness + unseen + Number(q.options.length - q.answer.length <= 1);
+      return weakness + unseen;
+    };
+    return shuffle(pool, random).sort((a, b) => score(b) - score(a)).map(q => q.id);
   }
 
   function appendRetry(round, events, stats) {
@@ -771,11 +1029,11 @@ const Sprint = (() => {
     };
   }
 
-  function buildBackup(bank, events, starred = []) {
-    const used = new Set([...events.map(event => event.qid), ...starred]);
+  function buildBackup(bank, events, starred = [], memory = {}) {
+    const used = new Set([...events.map(event => event.qid), ...starred, ...Object.keys(memory)]);
     const revisions = Object.fromEntries(bank.questions.filter(q => used.has(q.id))
       .map(q => [q.id, signature(q)]));
-    return { version: 1, bankId: bank.id, revisions, events, starred };
+    return { version: 1, bankId: bank.id, revisions, events, starred, ...(Object.keys(memory).length ? { memory } : {}) };
   }
 
   function verifiedBackupQuestion(bank, questions, signatures, imported, id) {
@@ -798,6 +1056,25 @@ const Sprint = (() => {
     const signatures = new Map();
     const restored = starred.map(id => verifiedBackupQuestion(bank, questions, signatures, imported, id).id);
     return [...new Set([...current, ...restored])];
+  }
+
+  function mergeMemory(bank, current, imported) {
+    const questions = new Map(bank.questions.map(q => [q.id, q]));
+    const signatures = new Map();
+    const merged = { ...current };
+    if (imported.memory !== undefined && (!imported.memory || typeof imported.memory !== "object" || Array.isArray(imported.memory))) {
+      throw new Error("备份中的背题标记有误。");
+    }
+    for (const [id, mark] of Object.entries(imported.memory ?? {})) {
+      const question = verifiedBackupQuestion(bank, questions, signatures, imported, id);
+      if (typeof mark?.known !== "boolean" || !Number.isSafeInteger(mark.at) || mark.at < 0) {
+        throw new Error("备份中的背题标记有误。");
+      }
+      if (!merged[question.id] || merged[question.id].at < mark.at) {
+        merged[question.id] = { known: mark.known, at: mark.at };
+      }
+    }
+    return merged;
   }
 
   function mergeBackup(bank, current, imported) {
@@ -831,7 +1108,8 @@ const Sprint = (() => {
   }
 
   return {
-    randomPool, shuffle,
+    contrastTerms, contrastIndex, memoryTip, optionOrders, optionRows, displayKeys, randomPool, shuffle,
+    cramPlans, timePerItem, cramSize, cramPool, mergeMemory,
     ROUND_SIZE, SPACING_MS, modeNames, validateBank, grade, getProgress, analyzeTopics,
     planQueue, planExam, appendRetry, migrateState, buildBackup, mergeBackup, mergeStarred,
   };
@@ -848,8 +1126,15 @@ if (typeof module !== "undefined") module.exports = Sprint;
   const routes = new Set([
     "home", "chapters", "weak", "starred", "search", "settings", "analysis", "practice", "summary",
     "random", "study", "flashcards", "study-quiz", "study-result", "exam", "exam-taking", "exam-result",
+    "contrasts", "cram", "cram-run", "cram-result",
   ]);
   let bank;
+  let contrasts;
+  let contrastChapter = "";
+  let cramMinutes = 10;
+  let readingTimer;
+  let autoReading = false;
+  let activeItem;
   let questionById = new Map();
   let storageKey;
   let state;
@@ -860,7 +1145,8 @@ if (typeof module !== "undefined") module.exports = Sprint;
   let analysisView = "priority";
   const panels = new Set();
   const colorPreference = matchMedia("(prefers-color-scheme: dark)");
-  const defaultSettings = { theme: "system", font: "16", recovery: 2, autoNext: false, examDate: "" };
+  const defaultSettings = { theme: "system", font: "16", recovery: 2, autoNext: false, examDate: "",
+    shuffleOptions: false, flipSeconds: 8, studyReminder: true };
 
   function node(tag, props = {}, ...children) {
     const element = document.createElement(tag);
@@ -886,7 +1172,8 @@ if (typeof module !== "undefined") module.exports = Sprint;
 
   function blankState() {
     return { events: [], round: null, summary: null, study: null, studyByScope: {}, studyQuiz: null,
-      studyQuizResult: null, starred: [], exam: null, settings: { ...defaultSettings } };
+      studyQuizResult: null, starred: [], exam: null, memory: {}, pace: { practice: [], reading: [] },
+      cram: null, settings: { ...defaultSettings } };
   }
 
   function readState() {
@@ -934,6 +1221,35 @@ if (typeof module !== "undefined") module.exports = Sprint;
 
   function stats() {
     return Sprint.getProgress(bank.questions, state.events, Date.now(), state.settings.recovery);
+  }
+
+  function trackItem(id, kind) {
+    if (!document.hidden && activeItem?.id !== id) activeItem = { id, kind, start: Date.now() };
+  }
+
+  function recordPace() {
+    if (!activeItem) return;
+    const { kind, start } = activeItem;
+    activeItem = null;
+    const seconds = (Date.now() - start) / 1000;
+    if (seconds < 1 || seconds > 120) return;
+    const samples = state.pace[kind];
+    samples.push(seconds);
+    if (samples.length > 20) samples.shift();
+  }
+
+  function shuffleSwitch() {
+    const toggle = node("input", { type: "checkbox", ...(state.settings.shuffleOptions ? { checked: "" } : {}),
+      onchange: event => { state.settings.shuffleOptions = event.target.checked; save(); } });
+    return node("label", { class: "unsure shuffle-switch" }, toggle, "新一轮打乱选项顺序");
+  }
+
+  function ordersFor(queue) {
+    if (state.settings.shuffleOptions) return Sprint.optionOrders(queue.map(id => questionById.get(id)));
+  }
+
+  function rowsFor(round) {
+    return Sprint.optionRows(questionById.get(round.queue[round.index]), round.orders?.[round.index]);
   }
 
   function currentRoute() {
@@ -1020,14 +1336,20 @@ if (typeof module !== "undefined") module.exports = Sprint;
           node("div", { class: "hero-actions" }, heroAction,
             action(state.study && !state.study.finished ? "继续背题" : "直接背题",
               () => goto(state.study && !state.study.finished ? "flashcards" : "study"), "hero-outline"))),
-        node("div", { class: "hero-graphic", "aria-hidden": "true" })),
+        node("div", { class: "hero-graphic", "aria-hidden": "true" }),
+        node("div", { class: "cram-entry" },
+          node("h2", {}, "考前冲刺"),
+          state.cram && !state.cram.finished
+            ? action("继续 " + durationLabel(state.cram.minutes) + "冲刺", () => goto("cram-run"), "light")
+            : timeChoices(true),
+          state.cram?.finished ? action("上次冲刺结果", () => goto("cram-result"), "hero-link") : null)),
       node("section", { "aria-label": "复习进度", class: "home-stats" },
         stat("已做", progress.size, total), stat("薄弱题", weak), stat("复测通过", verified)),
       examCountdown(progress.size),
       node("h2", { class: "section-title" }, "练习模式"),
       node("section", { class: "actions", "aria-label": "练习模式" },
         card("随机刷题", "随机 10 题 · 可选题型和题量", () => goto("random"), "⤨"),
-        card("突击背题", "直接显示答案 · 可按章节或薄弱题背", () => goto("study"), "✓"),
+        card("突击背题", "分章续背 · 多选速背 · 易混题对比", () => goto("study"), "✓"),
         card("薄弱题复测", weak ? "可复测 " + due + " 道 · 共 " + weak + " 道" : "答错或不确定的题会收在这里",
           () => goto("weak"), "◎"),
         card("章节练习", "按老师的原题顺序刷", () => goto("chapters"), "≡"),
@@ -1125,7 +1447,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
       choices("范围", "scope", [["all", "全部题目"], ["unseen", "只刷未做题"]], previous?.unseen ? "unseen" : "all"),
       choices("每轮题量", "size", [["10", "10 题"], ["all", "刷完全部"], ["custom", "自定题量"]],
         previousLimit === null ? "all" : previousLimit === 10 ? "10" : "custom"),
-      customField, node("div", { class: "random-footer" }, preview, submit));
+      customField, shuffleSwitch(), node("div", { class: "random-footer" }, preview, submit));
 
     function settings() {
       const fields = form.elements;
@@ -1155,7 +1477,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
     });
     update();
     return [
-      page("随机刷题", "每轮抽题不重复，选项按老师原题排列。"),
+      page("随机刷题", "每轮抽题不重复。选择题型和题量后，即可开始。"),
       active ? node("section", { class: "panel compact" }, node("h2", {}, "继续随机刷题"),
         node("p", {}, activeTypeLabel + " · " +
           (active.unseen ? "只刷未做题" : "全部题目") + " · 第 " + (active.index + 1) + " / " + active.queue.length + " 题"),
@@ -1182,7 +1504,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
     }
     if (state.round && !window.confirm("开始新一轮练习？当前作答记录会保留，未交的这道题会结束。")) return;
     state.round = { id: newId(), mode, chapter, unseen, topic, ...(mode === "random" ? { questionType, limit } : {}), queue, initial: queue.length,
-      index: 0, selected: [], unsure: false, drafts: {} };
+      orders: ordersFor(queue), index: 0, selected: [], unsure: false, drafts: {} };
     state.summary = null;
     save();
     goto("practice");
@@ -1211,7 +1533,75 @@ if (typeof module !== "undefined") module.exports = Sprint;
 
   function questionTopic(qid) { return bank.topics?.[bank.topicByQuestion?.[qid]]?.name; }
 
-  function questionHeading(question, tag, { favorite = true, showTopic = false } = {}) {
+  function highlightedStem(question) {
+    const term = Sprint.contrastTerms[question.id];
+    const index = term ? question.stem.indexOf(term) : -1;
+    if (index === -1) return [question.stem];
+    return [question.stem.slice(0, index), node("mark", {}, term), question.stem.slice(index + term.length)];
+  }
+
+  function contrastCard(pair, { expanded = false, practice = false } = {}) {
+    const examples = pair.rows.map(({ question: q, correct }) => {
+      const answers = q.options.filter(o => q.answer.includes(o.key)).map(o => o.text);
+      return node("div", { class: "contrast-example" + (correct ? "" : " exclude") },
+        node("strong", {}, correct ? "✓ 要选" : "× 不选"),
+        node("div", {}, node("p", {}, ...highlightedStem(q)),
+          correct ? null : node("p", { class: "contrast-answer" }, "应选「" + answers.join("」「") + "」"),
+          node("small", {}, q.chapter + " · " + (q.type === "single" ? "单选 " : "多选 ") + q.source.number)));
+    });
+    return node("details", { class: "contrast-card", ...(expanded ? { open: "" } : {}) },
+      node("summary", {}, pair.text),
+      node("div", { class: "contrast-grid" }, ...examples),
+      practice ? action("练这 " + pair.rows.length + " 题",
+        () => start("compare", { ids: Sprint.shuffle(pair.rows.map(row => row.question.id)) }), "secondary") : null);
+  }
+
+  function relatedContrasts(question, selected) {
+    const pairs = contrasts.byId.get(question.id);
+    if (!pairs) return null;
+    const mismatched = pair => {
+      const row = pair.rows.find(item => item.question.id === question.id);
+      return selected && selected.includes(row.key) !== row.correct;
+    };
+    const sorted = [...pairs].sort((a, b) => Number(mismatched(b)) - Number(mismatched(a)));
+    return node("section", { class: "related-contrasts" }, node("h2", {}, "易混题对比"),
+      ...sorted.map((pair, i) => contrastCard(pair, { expanded: Boolean(selected) && i === 0 })));
+  }
+
+  function contrastPage() {
+    const progress = stats();
+    const hasWeak = pair => pair.rows.some(row => progress.get(row.question.id)?.weak);
+    const pairs = contrasts.pairs.filter(pair => !contrastChapter ||
+      pair.rows.some(row => row.question.chapter === contrastChapter));
+    pairs.sort((a, b) => Number(hasWeak(b)) - Number(hasWeak(a)));
+    const select = node("select", { "aria-label": "筛选易混题章节",
+      onchange: event => { contrastChapter = event.target.value; render(); } },
+      ...["", ...chapterGroups().keys()].map(chapter => node("option", {
+        value: chapter, ...(chapter === contrastChapter ? { selected: "" } : {}),
+      }, chapter || "全部章节")));
+    const ids = [...new Set(pairs.flatMap(pair => pair.rows.map(row => row.question.id)))];
+    return [
+      node("div", { class: "analysis-head" }, page("易混题对比", "同一句话，换个问法就可能换答案。先看标出的关键词。"),
+        node("label", { class: "field" }, select)),
+      node("div", { class: "compare-tools" }, node("strong", {}, pairs.length + " 组 · " + ids.length + " 道原题"),
+        action("练习易混题", () => start("compare", { ids: Sprint.shuffle(ids) })),
+        action("返回背题", () => goto("study"), "plain")),
+      node("div", { class: "contrast-list" }, ...pairs.map((pair, i) =>
+        contrastCard(pair, { expanded: i === 0, practice: true }))),
+    ];
+  }
+
+  function memoryAnswer(question) {
+    const tip = Sprint.memoryTip(question);
+    const excluded = question.options.length - question.answer.length;
+    const title = tip && excluded > 1 ? tip.title : "正确答案";
+    return node("section", { class: "memory-answer", "aria-label": "正确答案" },
+      tip && excluded <= 1 ? node("div", { class: "speed-tip" + (excluded ? " exclude" : "") },
+        node("strong", {}, tip.title), node("span", {}, tip.text)) : null,
+      node("h2", {}, title + " " + question.answer.join("、")), readingOptions(question, { onlyCorrect: true }));
+  }
+
+  function questionHeading(question, tag, { favorite = true, showTopic = false, highlight = showTopic } = {}) {
     const topic = showTopic ? questionTopic(question.id) : null;
     return [
       node("div", { class: "question-meta" },
@@ -1219,7 +1609,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
         node("span", {}, [question.chapter, question.source ? "原题 " + question.source.number : ""].filter(Boolean).join(" · ")),
         tag ? node("span", { class: "tag" }, tag) : null, favorite ? starButton(question) : null),
       topic ? node("div", { class: "question-topic" }, topic) : null,
-      node("h1", { id: "stem", tabindex: "-1" }, question.stem),
+      node("h1", { id: "stem", tabindex: "-1" }, ...(highlight ? highlightedStem(question) : [question.stem])),
     ];
   }
 
@@ -1242,7 +1632,8 @@ if (typeof module !== "undefined") module.exports = Sprint;
         node("div", { class: "question-meta" }, node("span", { class: "tag" }, question.type === "multiple" ? "多选题" : "单选题"),
           node("span", {}, [question.chapter, questionTopic(question.id)].filter(Boolean).join(" · ")),
           removable ? starButton(question) : null),
-        node("strong", {}, "正确答案 " + question.answer.join("、")), readingOptions(question, { selected })));
+        node("strong", {}, (selected ? "原题正确答案 " : "正确答案 ") + question.answer.join("、")), readingOptions(question, { selected }),
+        selected ? relatedContrasts(question, selected) : null));
   }
 
   function starredList() {
@@ -1281,27 +1672,45 @@ if (typeof module !== "undefined") module.exports = Sprint;
   }
 
   function studyScopeName(scope) {
-    return scope === "all" ? "全部题目" : scope === "weak" ? "薄弱题" : scope;
+    const names = { all: "全部题目", weak: "薄弱题", unsure: "还不熟", multi: "多选速背",
+      except: "只排一项", every: "全选题" };
+    return names[scope] ?? scope;
+  }
+
+  function studyPool(scope) {
+    const questions = bank.questions;
+    switch (scope) {
+      case "all": return questions;
+      case "weak": {
+        const progress = stats();
+        return questions.filter(q => progress.get(q.id)?.weak);
+      }
+      case "unsure": return questions.filter(q => state.memory[q.id]?.known === false);
+      case "multi": return questions.filter(q => q.type === "multiple");
+      case "except": return questions.filter(q => q.type === "multiple" && q.options.length - q.answer.length === 1);
+      case "every": return questions.filter(q => q.type === "multiple" && q.options.length === q.answer.length);
+      default: return chapterGroups().get(scope) ?? [];
+    }
   }
 
   function studyPicker() {
     const active = state.study && !state.study.finished ? state.study : null;
-    const { weak } = counts(stats());
-    const scopes = [["all", bank.questions.length], ["weak", weak],
+    const quickScopes = ["all", "weak", "unsure", "multi", "except", "every"];
+    const scopes = [...quickScopes.map(name => [name, studyPool(name).length]),
       ...[...chapterGroups()].map(([chapter, items]) => [chapter, items.length])];
     const countsByScope = new Map(scopes);
     const scope = node("select", { id: "study-scope" }, ...scopes.map(([id, count]) => {
       const saved = state.studyByScope[id];
-      const label = saved?.finished ? "已背完" : saved ? "从第 " + (saved.index + 1) + " 题继续" : count + " 道";
-      return node("option", { value: id, ...(!count && !saved ? { disabled: "" } : {}) },
+      const label = id === "unsure" ? count + " 道" : saved?.finished ? "已背完" : saved ? "从第 " + (saved.index + 1) + " 题继续" : count + " 道";
+      return node("option", { value: id, ...(!count && (!saved || id === "unsure") ? { disabled: "" } : {}) },
         studyScopeName(id) + " · " + label);
     }));
-    scope.value = state.study?.scope ?? "all";
+    scope.value = state.study && countsByScope.get(state.study.scope) ? state.study.scope : "all";
     const open = action("开始背题", () => startStudy(scope.value));
     const completed = action("查看已背完的题组", () => returnToStudy(scope.value), "secondary");
     function updateScope() {
       const saved = state.studyByScope[scope.value];
-      open.textContent = saved ? saved.finished ? "从头再背" : "继续这个范围" : "开始背题";
+      open.textContent = scope.value === "unsure" ? "只背还不熟的题" : saved ? saved.finished ? "从头再背" : "继续这个范围" : "开始背题";
       open.disabled = !countsByScope.get(scope.value) && (!saved || saved.finished);
       completed.hidden = !saved?.finished;
     }
@@ -1309,24 +1718,42 @@ if (typeof module !== "undefined") module.exports = Sprint;
     updateScope();
     return [
       page("突击背题", "直接看正确答案，随时自测刚背过的题。"),
+      node("section", { class: "actions study-shortcuts", "aria-label": "专项速背" },
+        card("易混题对比", contrasts.pairs.length + " 组选项 · 看题干差异", () => goto("contrasts"), "≠"),
+        card("多选速背", countsByScope.get("multi") + " 道 · 记排除项和全选题", () => startStudy("multi"), "✓"),
+        countsByScope.get("unsure") ? card("只背还不熟的题", countsByScope.get("unsure") + " 道待加强", () => startStudy("unsure"), "◎")
+          : node("div", { class: "study-mark-hint" }, "背题时点「还不熟」，就能把这些题集中再背一遍。")),
       active ? node("section", { class: "panel compact" }, node("h2", {}, "继续背题"),
         node("p", {}, studyScopeName(active.scope) + " · 第 " + (active.index + 1) + " / " + active.queue.length + " 题"),
         action("继续背题", () => goto("flashcards"))) : null,
       node("section", { class: "panel" }, node("h2", {}, "选择背题范围"),
         node("label", { class: "field", for: "study-scope" }, "题目范围", scope),
-        open, completed),
+        open, completed, node("div", { class: "study-settings" }, shuffleSwitch(), reminderSwitch())),
     ];
   }
 
   function startStudy(scope) {
     const saved = state.studyByScope[scope];
+    if (scope === "unsure") {
+      const queue = studyPool(scope).map(q => q.id);
+      if (!queue.length) { goto("study"); return; }
+      if (saved && !saved.finished && saved.queue.length === queue.length && queue.every((id, i) => id === saved.queue[i])) {
+        returnToStudy(scope);
+        return;
+      }
+      const previous = saved && !saved.finished ? saved.queue[saved.index] : null;
+      const index = Math.max(0, queue.indexOf(previous));
+      state.study = { scope, queue, index, finished: false, recent: [] };
+      state.studyByScope[scope] = state.study;
+      save();
+      goto("flashcards");
+      return;
+    }
     if (saved && !saved.finished) {
       returnToStudy(scope);
       return;
     }
-    const progress = scope === "weak" ? stats() : null;
-    const pool = scope === "all" ? bank.questions : progress
-      ? bank.questions.filter(q => progress.get(q.id)?.weak) : chapterGroups().get(scope);
+    const pool = studyPool(scope);
     if (!pool?.length) return;
     state.study = { scope, queue: pool.map(q => q.id), index: 0, finished: false, recent: [] };
     state.studyByScope[scope] = state.study;
@@ -1338,6 +1765,8 @@ if (typeof module !== "undefined") module.exports = Sprint;
     const study = state.study;
     const next = study.index + delta;
     if (study.finished || next < 0) return;
+    if (delta > 0) recordPace();
+    if (delta > 0 && study.batch?.length >= 10) study.batch = [];
     if (next === study.queue.length) study.finished = true;
     else study.index = next;
     save();
@@ -1351,14 +1780,99 @@ if (typeof module !== "undefined") module.exports = Sprint;
     return [
       quiz ? action("继续上次自测", () => goto("study-quiz"), "secondary") : null,
       recent.length && !sameGroup ? action("自测刚背的 " + recent.length + " 题", () => startStudyQuiz(study),
-        study.finished ? "primary" : "secondary") : null,
+        study.finished || study.batch?.length === 10 ? "primary" : "secondary") : null,
     ];
+  }
+
+  function reminderSwitch() {
+    const toggle = node("input", { type: "checkbox", ...(state.settings.studyReminder ? { checked: "" } : {}),
+      onchange: event => { state.settings.studyReminder = event.target.checked; save(); } });
+    return node("label", { class: "unsure" }, toggle, "每背 10 题提醒自测");
+  }
+
+  function readingCard(question, move, index, length, footer) {
+    const mark = state.memory[question.id];
+    const advance = () => move(1);
+    function remember(known) {
+      if (cramExpired()) return;
+      state.memory[question.id] = { known, at: Date.now() };
+      if (screen === "flashcards" && state.settings.studyReminder && state.study.batch?.length === 10) {
+        save();
+        render();
+        main.querySelector(".quiz-reminder")?.scrollIntoView({ block: "nearest" });
+      } else advance();
+    }
+    const seconds = node("select", { "aria-label": "自动翻页间隔", onchange: event => {
+      state.settings.flipSeconds = Number(event.target.value);
+      save();
+      schedule();
+    } }, ...[3, 5, 8, 12, 20].map(value => node("option", {
+      value, ...(state.settings.flipSeconds === value ? { selected: "" } : {}),
+    }, value + " 秒")));
+    const toggle = action("", () => {
+      autoReading = !autoReading;
+      schedule();
+    }, "plain");
+    const timer = node("div", { class: "flip-progress", "aria-hidden": "true" });
+    const card = node("article", { class: "question reading-card" },
+      node("div", { class: "reading-toolbar" }, toggle, seconds,
+        node("span", { class: "swipe-help" }, "左右滑动切题")),
+      timer, ...questionHeading(question, null, { showTopic: true }), memoryAnswer(question),
+      node("details", { class: "source-detail" }, node("summary", {}, "展开原题全部选项"), readingOptions(question)),
+      relatedContrasts(question),
+      node("div", { class: "memory-marks" },
+        action(mark?.known === false ? "✓ 还不熟" : "还不熟", () => remember(false), "mark-unsure"),
+        action(mark?.known ? "✓ 已记住" : "已记住", () => remember(true), "mark-known")),
+      node("div", { class: "question-controls" },
+        action("上一题", () => move(-1), "secondary", index === 0),
+        action(index + 1 === length ? "完成背题" : "下一题", advance)),
+      footer);
+    function schedule() {
+      clearTimeout(readingTimer);
+      toggle.textContent = autoReading ? "暂停翻页" : "自动翻页";
+      toggle.setAttribute("aria-pressed", String(autoReading));
+      timer.replaceChildren();
+      if (!autoReading || document.hidden) return;
+      const delay = state.settings.flipSeconds;
+      timer.append(node("i", { style: "animation-duration:" + delay + "s" }));
+      readingTimer = setTimeout(() => {
+        if (card.isConnected && autoReading && !document.hidden) advance();
+      }, delay * 1000);
+    }
+    schedule();
+    card.addEventListener("toggle", event => {
+      if (event.target.open && card.isConnected) {
+        autoReading = false;
+        schedule();
+      }
+    }, true);
+    let swipe;
+    card.addEventListener("touchstart", event => {
+      swipe = null;
+      if (event.touches.length !== 1 || event.target.closest("button,select,summary,input,label")) return;
+      const touch = event.touches[0];
+      swipe = { x: touch.clientX, y: touch.clientY };
+      clearTimeout(readingTimer);
+    }, { passive: true });
+    card.addEventListener("touchend", event => {
+      if (!swipe || !card.isConnected) return;
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - swipe.x;
+      const dy = touch.clientY - swipe.y;
+      swipe = null;
+      if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.6 && (dx < 0 || index > 0)) {
+        move(dx < 0 ? 1 : -1);
+      } else schedule();
+    }, { passive: true });
+    card.addEventListener("touchcancel", () => { swipe = null; schedule(); }, { passive: true });
+    return card;
   }
 
   function flashcards() {
     const study = state.study;
     if (!study) return studyPicker();
     if (study.finished) {
+      autoReading = false;
       study.recent ??= study.queue.slice(-10);
       return [
         page("这轮背完了", studyScopeName(study.scope) + " · 已浏览 " + study.queue.length + " 道题"),
@@ -1372,22 +1886,24 @@ if (typeof module !== "undefined") module.exports = Sprint;
     const recent = study.recent ?? [];
     if (recent.at(-1) !== id) {
       study.recent = [...recent.filter(previous => previous !== id), id].slice(-10);
+      const batch = study.batch ??= [];
+      if (!batch.includes(id) && batch.length < 10) batch.push(id);
       save();
     }
-    return [node("div", { class: "session" },
+    const reminder = state.settings.studyReminder && study.batch?.length === 10;
+    if (reminder) autoReading = false;
+    trackItem("read-" + study.scope + id, "reading");
+    return [node("div", { class: "session study-session" },
       node("header", { class: "session-top" },
         node("strong", {}, studyScopeName(study.scope)), node("span", { class: "session-count" }, (study.index + 1) + " / " + study.queue.length),
         action("保存并返回", () => goto("home"), "plain")),
       node("progress", { max: study.queue.length, value: study.index + 1, "aria-label": "背题进度" }),
-      node("article", { class: "question" }, ...questionHeading(question, null, { showTopic: true }),
-        node("section", { class: "memory-answer", "aria-label": "正确答案" },
-          node("h2", {}, "正确答案 " + question.answer.join("、")), readingOptions(question, { onlyCorrect: true })),
-        node("details", { class: "source-detail" }, node("summary", {}, "展开原题全部选项"), readingOptions(question)),
-        node("div", { class: "question-controls" },
-          action("上一题", () => moveStudy(-1), "secondary", study.index === 0),
-          action(study.index + 1 === study.queue.length ? "完成背题" : "下一题", () => moveStudy(1))),
-        node("div", { class: "study-actions study-quiz-actions" }, ...studyQuizActions(study),
-          action("切换范围", () => goto("study"), "plain"))),
+      readingCard(question, moveStudy, study.index, study.queue.length,
+        node("div", { class: "study-quiz-actions" + (reminder ? " quiz-reminder" : "") },
+          reminder ? node("strong", { role: "status" }, "已看完 10 题，趁现在测一轮？") : null,
+          node("div", { class: "study-actions" }, ...studyQuizActions(study),
+            action("切换范围", () => goto("study"), "plain")),
+          shuffleSwitch())),
       node("p", { class: "keyboard-tip" }, node("kbd", {}, "←"), " 上一题　", node("kbd", {}, "Enter / →"), " 下一题"))];
   }
 
@@ -1399,7 +1915,9 @@ if (typeof module !== "undefined") module.exports = Sprint;
       return;
     }
     if (active && !window.confirm("开始新的背题自测？上次自测已提交的作答会保留。")) return;
-    state.studyQuiz = { id: newId(), mode: "studyQuiz", scope: study.scope, queue: Sprint.shuffle(ids),
+    const queue = Sprint.shuffle(ids);
+    study.batch = [];
+    state.studyQuiz = { id: newId(), mode: "studyQuiz", scope: study.scope, queue, orders: ordersFor(queue),
       initial: ids.length, index: 0, selected: [], unsure: false, drafts: {} };
     save();
     goto("study-quiz");
@@ -1413,7 +1931,10 @@ if (typeof module !== "undefined") module.exports = Sprint;
     goto("flashcards");
   }
 
-  function practiceRound() { return screen === "study-quiz" ? state.studyQuiz : state.round; }
+  function practiceRound() {
+    if (screen === "cram-run") return state.cram.round;
+    return screen === "study-quiz" ? state.studyQuiz : state.round;
+  }
 
   function attemptId(round) { return round.id + "." + (round.slots?.[round.index] ?? round.index); }
 
@@ -1479,9 +2000,11 @@ if (typeof module !== "undefined") module.exports = Sprint;
     document.getElementById("stem")?.focus({ preventScroll: true });
   }
 
-  function select(key) {
+  function select(displayKey) {
+    if (cramExpired()) return;
     const round = practiceRound();
     if (currentAttempt()) return;
+    const key = rowsFor(round).find(row => row.key === displayKey).original;
     const question = questionById.get(round.queue[round.index]);
     if (question.type === "single") {
       round.selected = [key];
@@ -1492,17 +2015,20 @@ if (typeof module !== "undefined") module.exports = Sprint;
       ? round.selected.filter(value => value !== key) : [...round.selected, key];
     save();
     render();
-    document.getElementById("option-" + key)?.focus({ preventScroll: true });
+    document.getElementById("option-" + displayKey)?.focus({ preventScroll: true });
   }
 
   function submit() {
+    if (cramExpired()) return;
     const round = practiceRound();
     if (!round.selected.length || currentAttempt()) return;
+    recordPace();
     const previous = state.events.at(-1)?.at ?? 0;
     state.events.push({
       id: attemptId(round), qid: round.queue[round.index], selected: [...round.selected].sort(),
       unsure: round.unsure, at: Math.max(Date.now(), previous + 1),
     });
+    if (round.mode === "cram") resizeStage(round, roundAttempts(round).size);
     save();
     render();
     const feedback = document.getElementById("feedback");
@@ -1512,12 +2038,13 @@ if (typeof module !== "undefined") module.exports = Sprint;
     if (state.settings.autoNext && !round.unsure && Sprint.grade(question, round.selected).correct) {
       const id = attemptId(round);
       window.setTimeout(() => {
-        if (["practice", "study-quiz"].includes(screen) && practiceRound() && attemptId(practiceRound()) === id) advance();
+        if (["practice", "study-quiz", "cram-run"].includes(screen) && practiceRound() === round && attemptId(round) === id) advance();
       }, 600);
     }
   }
 
   function advance() {
+    if (cramExpired()) return;
     const round = practiceRound();
     if (!currentAttempt()) return;
     const attempts = roundAttempts(round);
@@ -1528,7 +2055,12 @@ if (typeof module !== "undefined") module.exports = Sprint;
         return;
       }
     }
+    if (round.mode === "cram") {
+      finishStage();
+      return;
+    }
     if (Sprint.appendRetry(round, state.events, stats())) {
+      if (round.orders) round.orders.push(...Sprint.optionOrders([questionById.get(round.queue.at(-1))]));
       goToQuestion(round.queue.length - 1);
       return;
     }
@@ -1552,15 +2084,20 @@ if (typeof module !== "undefined") module.exports = Sprint;
     const event = currentAttempt();
     const result = event ? Sprint.grade(question, event.selected) : null;
     const multiple = question.type === "multiple";
-    const label = Sprint.modeNames[round.mode];
+    if (!event) trackItem(attemptId(round), "practice");
+    else activeItem = null;
+    const label = round.label ?? Sprint.modeNames[round.mode];
     const source = question.source;
     const attempts = roundAttempts(round);
     const shown = event?.selected ?? round.selected;
-    const options = question.options.map(({ key, text }) => {
-      const selected = shown.includes(key);
-      const valid = result && question.answer.includes(key);
+    const rows = rowsFor(round);
+    const options = rows.map(({ key, original, text }) => {
+      const selected = shown.includes(original);
+      const valid = result && question.answer.includes(original);
       const extra = result && selected && !valid;
-      const note = valid ? (selected ? "✓ 正确选项" : "✓ 漏选") : extra ? "× 多选或错选" : "";
+      let note = "";
+      if (valid) note = multiple && !selected ? "✓ 漏选" : "✓ 正确选项";
+      if (extra) note = multiple ? "× 多选" : "× 错选";
       return node("button", {
         id: "option-" + key, type: "button",
         class: "option" + (valid ? " correct" : extra ? " extra" : selected ? " selected" : ""),
@@ -1572,9 +2109,10 @@ if (typeof module !== "undefined") module.exports = Sprint;
     let feedback;
     if (result) {
       const status = result.correct ? (event.unsure ? "✓ 答对，待复测" : "✓ 答对了") : "× 这道题还需练习";
-      const lines = ["正确答案 " + question.answer.join("、"), "你的答案 " + event.selected.join("、")];
-      if (result.missing.length) lines.push("漏选 " + result.missing.join("、"));
-      if (result.extra.length) lines.push((multiple ? "多选 " : "错选 ") + result.extra.join("、"));
+      const letters = keys => Sprint.displayKeys(rows, keys).join("、");
+      const lines = ["正确答案 " + letters(question.answer), "你的答案 " + letters(event.selected)];
+      if (multiple && result.missing.length) lines.push("漏选 " + letters(result.missing));
+      if (result.extra.length) lines.push((multiple ? "多选 " : "错选 ") + letters(result.extra));
       feedback = node("div", {
         id: "feedback", class: "feedback" + (!result.correct || event.unsure ? " needs-work" : ""),
         role: "status", tabindex: "-1",
@@ -1594,8 +2132,8 @@ if (typeof module !== "undefined") module.exports = Sprint;
           : action("保存并返回", () => goto("home"), "plain")),
       node("progress", { max: round.queue.length, value: attempts.size, "aria-label": "本轮进度" }),
       node("article", { class: "question" },
-        ...questionHeading(question, round.index >= round.initial ? "间隔回测" : null,
-          { showTopic: Boolean(result) || round.mode === "topic" }),
+        ...questionHeading(question, [round.index >= round.initial ? "间隔回测" : "", round.orders ? "选项已打乱" : ""]
+          .filter(Boolean).join(" · "), { showTopic: Boolean(result) || round.mode === "topic", highlight: Boolean(result) }),
         result ? null : node("label", { class: "unsure" }, uncertainty, "我不确定"),
         node("div", { class: "options", role: "group", "aria-label": multiple ? "可选多个答案" : "选择一个答案" }, ...options),
         feedback,
@@ -1604,6 +2142,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
           !result && round.index + 1 < round.queue.length
             ? action("跳过", () => goToQuestion(round.index + 1), "plain") : null,
           controls),
+        result && (!result.correct || event.unsure) ? relatedContrasts(question, event.selected) : null,
         result && source ? node("details", { class: "source-detail" }, node("summary", {}, "查看题目来源"),
           node("p", {}, source.file + " · " + question.chapter + " · " +
             (source.sectionType === "single" ? "单选区" : "多选区") + "第 " + source.number + " 题")) : null),
@@ -1666,6 +2205,239 @@ if (typeof module !== "undefined") module.exports = Sprint;
     ];
   }
 
+  function durationLabel(minutes) {
+    return minutes < 60 ? minutes + " 分钟" : minutes / 60 + " 小时";
+  }
+
+  function timeChoices(homePage = false) {
+    return node("div", { class: "time-choices", role: "group", "aria-label": "冲刺时长" },
+      ...Object.keys(Sprint.cramPlans).map(Number).map(minutes => {
+        const choose = action(durationLabel(minutes), () => {
+          cramMinutes = minutes;
+          if (homePage) goto("cram");
+          else render();
+        }, homePage ? "hero-outline" : "secondary");
+        if (!homePage) choose.setAttribute("aria-pressed", String(minutes === cramMinutes));
+        return choose;
+      }));
+  }
+
+  function stagePace(kind) {
+    return kind === "speed" ? Sprint.timePerItem(state.pace.reading, true) : Sprint.timePerItem(state.pace.practice);
+  }
+
+  function stageLabel(kind, label, progress) {
+    const needsReview = [...progress.values()].some(item => item.weak) || Object.values(state.memory).some(mark => !mark.known);
+    if (!needsReview && (kind === "weak" || kind === "topics")) return "全章热身";
+    if (kind === "new" && progress.size === bank.questions.length) return "全章复习";
+    return label;
+  }
+
+  function cramPage() {
+    const current = state.cram;
+    if (current && !current.finished) {
+      return [page("考前冲刺", durationLabel(current.minutes) + " · " + current.round.label),
+        node("div", { class: "study-actions" }, action("继续冲刺", () => goto("cram-run")),
+          action("结束冲刺", stopCram, "secondary"))];
+    }
+    const progress = stats();
+    const plan = Sprint.cramPlans[cramMinutes];
+    const stages = plan.map(([kind, label, minutes]) => {
+      const pool = Sprint.cramPool(bank, progress, state.events, state.memory, contrasts, kind, new Set());
+      const size = Sprint.cramSize(minutes * 60, stagePace(kind), pool.length);
+      return node("li", {}, node("span", {}, minutes + " 分钟"), node("strong", {}, stageLabel(kind, label, progress)),
+        node("span", {}, "约 " + size + " 题"));
+    });
+    const pace = Math.round(stagePace("weak"));
+    const speeds = ["做题约 " + pace + " 秒 / 题"];
+    if (plan.some(([kind]) => kind === "speed")) speeds.push("速背约 " + Math.round(stagePace("speed")) + " 秒 / 题");
+    const fallback = stageLabel(plan[0][0], plan[0][1], progress) === "全章热身";
+    return [page("考前冲刺", "选好剩余时间，按阶段集中复习。"), timeChoices(),
+      node("section", { class: "panel cram-plan" },
+        node("h2", {}, durationLabel(cramMinutes) + " 复习安排"), node("ol", {}, ...stages),
+        fallback ? node("p", {}, "有了错题或「还不熟」标记，第一阶段会优先练" + plan[0][1] + "。") : null,
+        node("p", {}, speeds.join("，") + "，题量随速度调整。"),
+        node("p", {}, "到点自动切换阶段，离开页面后继续计时。"),
+        node("div", { class: "study-settings" }, shuffleSwitch()),
+        action("开始冲刺", startCram), action("回到首页", () => goto("home"), "plain")),
+      current ? action("上次冲刺结果", () => goto("cram-result"), "plain") : null];
+  }
+
+  function startCram() {
+    const now = Date.now();
+    let deadline = now;
+    const plan = Sprint.cramPlans[cramMinutes].map(([kind, label, minutes]) => {
+      deadline += minutes * 60_000;
+      return { kind, label, endsAt: deadline };
+    });
+    state.cram = { minutes: cramMinutes, startedAt: now, endsAt: deadline, plan, phase: 0,
+      shuffle: state.settings.shuffleOptions, completed: [], finished: false };
+    beginStage();
+    save();
+    goto("cram-run");
+  }
+
+  function beginStage() {
+    const cram = state.cram;
+    const { kind, label, endsAt } = cram.plan[cram.phase];
+    const progress = stats();
+    const used = new Set(cram.completed.flatMap(stage => stage.seen));
+    const pool = Sprint.cramPool(bank, progress, state.events, state.memory, contrasts, kind, used);
+    const mixed = kind === "exam" || kind === "mix";
+    const size = Sprint.cramSize((endsAt - Date.now()) / 1000, stagePace(kind), mixed ? bank.questions.length : pool.length);
+    if (mixed && size > pool.length) pool.push(...Sprint.shuffle([...used]).slice(0, size - pool.length));
+    const queue = kind === "exam" ? Sprint.planExam(pool.map(id => questionById.get(id)), size) : pool.slice(0, size);
+    const round = { id: newId(), mode: "cram", kind, label: stageLabel(kind, label, progress), endsAt, queue,
+      initial: size, index: 0, selected: kind === "exam" ? {} : [], unsure: false, drafts: {}, seen: [] };
+    if (kind !== "exam") round.pool = pool;
+    if (cram.shuffle && kind !== "speed") round.orders = Sprint.optionOrders((round.pool ?? queue).map(id => questionById.get(id)));
+    cram.round = round;
+  }
+
+  // Only resize the untouched tail. Positions already visited may contain a draft or a graded answer.
+  function resizeStage(round, done) {
+    if (!done || done % 3) return;
+    const seconds = (round.endsAt - Date.now()) / 1000;
+    const target = done + Sprint.cramSize(seconds, stagePace(round.kind), round.pool.length - done);
+    round.initial = Math.max(target, (round.furthest ?? round.index) + 1);
+    round.queue = round.pool.slice(0, round.initial);
+  }
+
+  function finishStage(stop = false) {
+    const cram = state.cram;
+    if (!cram || cram.finished) return;
+    const round = cram.round;
+    if (round.kind === "exam") recordExam(round);
+    const { kind, label, id, seen } = round;
+    const summary = { kind, label, id, seen };
+    if (kind === "exam") summary.queue = round.queue;
+    cram.completed.push(summary);
+    cram.phase++;
+    const now = Date.now();
+    while (cram.plan[cram.phase]?.endsAt <= now) cram.phase++;
+    if (stop || cram.phase === cram.plan.length) {
+      cram.finished = true;
+      cram.finishedAt = Math.min(now, cram.endsAt);
+      cram.round = null;
+    } else beginStage();
+    save();
+    if (["cram-run", "cram", "cram-result"].includes(currentRoute())) {
+      autoReading = false;
+      goto(cram.finished ? "cram-result" : "cram-run");
+    } else if (screen === "home") render();
+  }
+
+  function stopCram() {
+    const prompt = state.cram.round.kind === "exam" ? "交卷并结束冲刺？" : "提前结束冲刺并查看已完成的题目？";
+    if (window.confirm(prompt)) finishStage(true);
+  }
+
+  function cramExpired() {
+    if (screen !== "cram-run" || Date.now() < state.cram.round.endsAt) return false;
+    finishStage();
+    return true;
+  }
+
+  function checkCramClock() {
+    const cram = state.cram;
+    if (!cram || cram.finished) return;
+    if (Date.now() >= cram.round.endsAt) return finishStage();
+    const clock = document.getElementById("cram-clock");
+    if (clock) clock.textContent = examTime(cram.round);
+  }
+
+  function moveCramCard(delta) {
+    if (cramExpired()) return;
+    const round = state.cram.round;
+    if (round.index + delta < 0) return;
+    if (delta > 0) {
+      recordPace();
+      resizeStage(round, round.seen.length);
+    }
+    if (round.index + delta === round.queue.length) return finishStage();
+    round.index += delta;
+    save();
+    goto("cram-run");
+  }
+
+  function cramRun() {
+    const cram = state.cram;
+    const round = cram.round;
+    const id = round.queue[round.index];
+    if (!document.hidden && !round.seen.includes(id)) {
+      round.seen.push(id);
+      round.furthest = Math.max(round.furthest ?? 0, round.index);
+      save();
+    }
+    const next = cram.plan[cram.phase + 1];
+    const bar = node("div", { class: "cram-bar" },
+      node("div", { class: "cram-remaining" },
+        node("span", {}, "阶段 " + (cram.phase + 1) + " / " + cram.plan.length + " · 剩余"),
+        node("strong", { id: "cram-clock", role: "timer", "aria-label": "本阶段剩余时间" }, examTime(round))),
+      next ? action("下一阶段", () => {
+        if (window.confirm("提前进入「" + next.label + "」？剩余时间会转入下一阶段。")) finishStage();
+      }, "plain") : null,
+      round.kind === "exam" ? null : action("结束冲刺", stopCram, "plain"));
+    if (round.kind === "speed") {
+      trackItem(round.id + "." + id, "reading");
+      return [bar, node("div", { class: "session study-session" },
+        node("header", { class: "session-top" }, node("strong", {}, round.label),
+          node("span", { class: "session-count" }, (round.index + 1) + " / " + round.queue.length),
+          action("保存并返回", () => goto("home"), "plain")),
+        node("progress", { max: round.queue.length, value: round.index + 1, "aria-label": "背题进度" }),
+        readingCard(questionById.get(id), moveCramCard, round.index, round.queue.length))];
+    }
+    return [bar, ...(round.kind === "exam" ? examTaking() : practice())];
+  }
+
+  function cramResult() {
+    const cram = state.cram;
+    const missed = new Map();
+    const read = new Set();
+    let answered = 0;
+    let correct = 0;
+    const stages = cram.completed.map(stage => {
+      if (stage.kind === "speed") {
+        for (const id of stage.seen) read.add(id);
+        return node("li", {}, node("strong", {}, stage.label), "看过 " + stage.seen.length + " 道");
+      }
+      const isExam = stage.kind === "exam";
+      const events = roundAttempts({ id: isExam ? "exam:" + stage.id : stage.id });
+      let score = 0;
+      for (const event of events.values()) {
+        const ok = Sprint.grade(questionById.get(event.qid), event.selected).correct;
+        if (ok) score++;
+        if (!ok || event.unsure) missed.set(event.qid, { selected: event.selected, status: ok ? "不确定" : "答错" });
+      }
+      answered += events.size;
+      correct += score;
+      let text = "答对 " + score + " / " + events.size + " 道";
+      if (isExam) {
+        const blanks = stage.queue.length - events.size;
+        stage.queue.forEach((id, i) => {
+          if (!events.has(i)) missed.set(id, { status: "未答" });
+        });
+        text = "得分 " + score + " / " + stage.queue.length + " · 未答 " + blanks;
+      }
+      return node("li", {}, node("strong", {}, stage.label), text);
+    });
+    for (const id of read) {
+      if (state.memory[id]?.known === false) missed.set(id, { status: "还不熟" });
+    }
+    const elapsed = Math.max(1, Math.round((cram.finishedAt - cram.startedAt) / 1000));
+    const duration = elapsed < 60 ? elapsed + " 秒" : Math.floor(elapsed / 60) + " 分 " + elapsed % 60 + " 秒";
+    return [page("冲刺复盘", durationLabel(cram.minutes) + " 计划 · 用时 " + duration),
+      node("div", { class: "round-stats" }, stat("答对", answered ? correct : "—", answered || undefined), stat("速背", read.size), stat("待巩固", missed.size)),
+      node("ul", { class: "stage-results" }, ...stages),
+      node("div", { class: "study-actions" },
+        missed.size ? action("重练这 " + missed.size + " 道", () => start("review", { ids: [...missed.keys()] })) : null,
+        read.size ? action("自测速背题", () => start("review", { ids: Sprint.shuffle([...read]) }), "secondary") : null,
+        action("再来一次", () => { cramMinutes = cram.minutes; goto("cram"); }, missed.size ? "secondary" : "primary"),
+        action("回到首页", () => goto("home"), "plain")),
+      missed.size ? node("h2", { class: "section-title" }, "待巩固的原题") : null,
+      ...[...missed].map(([id, result]) => answerDetails(questionById.get(id), { ...result, compact: true }))];
+  }
+
   function examPicker() {
     const current = state.exam;
     const length = node("input", { type: "number", id: "exam-length", min: 1, max: bank.questions.length,
@@ -1679,7 +2451,8 @@ if (typeof module !== "undefined") module.exports = Sprint;
         const size = length.valueAsNumber;
         const minutes = duration.valueAsNumber;
         if (!Number.isInteger(size) || !Number.isInteger(minutes)) return;
-        state.exam = { id: newId(), queue: Sprint.planExam(bank.questions, size), selected: {},
+        const queue = Sprint.planExam(bank.questions, size);
+        state.exam = { id: newId(), queue, orders: ordersFor(queue), selected: {},
           index: 0, minutes, endsAt: Date.now() + minutes * 60_000, finished: false };
         save();
         goto("exam-taking");
@@ -1689,6 +2462,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
       node("label", { class: "field", for: "exam-length" }, "题量（道）", length),
       node("label", { class: "field", for: "exam-duration" }, "限时（分钟）", duration)),
     node("p", {}, "按题库比例抽取单选和多选。每题 1 分，多选完全匹配得分，交卷后公布答案。"),
+    node("div", { class: "study-settings" }, shuffleSwitch()),
     node("button", { class: "button primary", type: "submit" }, "开始模拟"));
     return [
       page("模拟考试", "按练习规则计分，时间到自动交卷。"),
@@ -1705,9 +2479,14 @@ if (typeof module !== "undefined") module.exports = Sprint;
     return [Math.floor(remaining / 60), remaining % 60].map(value => String(value).padStart(2, "0")).join(":");
   }
 
-  function examChoose(key) {
-    const exam = state.exam;
-    if (exam.finished || Date.now() >= exam.endsAt) return checkExamClock();
+  function activeExam() {
+    return screen === "cram-run" ? state.cram.round : state.exam;
+  }
+
+  function examChoose(displayKey) {
+    const exam = activeExam();
+    if (exam.finished || Date.now() >= exam.endsAt) return finishExam(true, exam);
+    const key = rowsFor(exam).find(row => row.key === displayKey).original;
     const question = questionById.get(exam.queue[exam.index]);
     const previous = exam.selected[question.id] ?? [];
     const next = previous.includes(key) ? previous.filter(value => value !== key)
@@ -1716,11 +2495,11 @@ if (typeof module !== "undefined") module.exports = Sprint;
     else delete exam.selected[question.id];
     save();
     render();
-    document.getElementById("option-" + key)?.focus({ preventScroll: true });
+    document.getElementById("option-" + displayKey)?.focus({ preventScroll: true });
   }
 
   function examJump(index) {
-    const exam = state.exam;
+    const exam = activeExam();
     if (exam.finished || index < 0 || index >= exam.queue.length || index === exam.index) return;
     exam.index = index;
     save();
@@ -1729,14 +2508,21 @@ if (typeof module !== "undefined") module.exports = Sprint;
     document.getElementById("stem")?.focus({ preventScroll: true });
   }
 
-  function finishExam(automatic) {
-    const exam = state.exam;
+  function finishExam(automatic, exam = activeExam()) {
     if (!exam || exam.finished) return;
     if (!automatic) {
       const blank = exam.queue.length - Object.keys(exam.selected).length;
       const prompt = blank ? "还有 " + blank + " 道未答，确定交卷吗？" : "确定交卷并查看成绩吗？";
       if (!window.confirm(prompt)) return;
     }
+    if (exam.kind === "exam") return finishStage();
+    recordExam(exam);
+    save();
+    if (screen === "exam-taking") goto("exam-result");
+    else if (screen === "exam") render();
+  }
+
+  function recordExam(exam) {
     exam.finished = true;
     let at = Math.max(Date.now(), (state.events.at(-1)?.at ?? 0) + 1);
     for (const [index, qid] of exam.queue.entries()) {
@@ -1744,16 +2530,13 @@ if (typeof module !== "undefined") module.exports = Sprint;
       state.events.push({ id: "exam:" + exam.id + "." + index, qid,
         selected: [...exam.selected[qid]].sort(), unsure: false, at: at++ });
     }
-    save();
-    if (screen === "exam-taking") goto("exam-result");
-    else if (screen === "exam") render();
   }
 
   function checkExamClock() {
     const exam = state.exam;
     if (!exam || exam.finished) return;
     if (Date.now() >= exam.endsAt) {
-      finishExam(true);
+      finishExam(true, exam);
       return;
     }
     const clock = document.getElementById("exam-clock");
@@ -1761,27 +2544,27 @@ if (typeof module !== "undefined") module.exports = Sprint;
   }
 
   function examTaking() {
-    const exam = state.exam;
+    const exam = activeExam();
     if (!exam || exam.finished) return examPicker();
     const question = questionById.get(exam.queue[exam.index]);
     const choices = exam.selected[question.id] ?? [];
     return [node("div", { class: "session" },
       node("header", { class: "session-top" },
         node("strong", {}, "模拟考试"), node("span", { class: "session-count" }, (exam.index + 1) + " / " + exam.queue.length),
-        node("span", { id: "exam-clock", class: "exam-clock", role: "timer", "aria-label": "剩余时间" }, examTime(exam)),
+        exam.kind === "exam" ? null : node("span", { id: "exam-clock", class: "exam-clock", role: "timer", "aria-label": "剩余时间" }, examTime(exam)),
         action("返回", () => goto("home"), "plain")),
       node("progress", { max: exam.queue.length, value: Object.keys(exam.selected).length, "aria-label": "已答题数" }),
-      node("article", { class: "question" }, ...questionHeading(question, null, { favorite: false }),
+      node("article", { class: "question" }, ...questionHeading(question, exam.orders ? "选项已打乱" : null, { favorite: false }),
         node("div", { class: "options", role: "group", "aria-label": question.type === "multiple" ? "可选多项" : "单选" },
-          ...question.options.map(({ key, text }) => node("button", {
-            type: "button", id: "option-" + key, class: "option", "aria-pressed": String(choices.includes(key)),
+          ...rowsFor(exam).map(({ key, original, text }) => node("button", {
+            type: "button", id: "option-" + key, class: "option", "aria-pressed": String(choices.includes(original)),
             onclick: () => examChoose(key),
           }, node("span", { class: "option-key" }, key), node("span", { class: "option-value" }, text)))),
         node("div", { class: "question-controls" },
           action("上一题", () => examJump(exam.index - 1), "secondary", exam.index === 0),
           action("交卷", () => finishExam(false), "secondary"),
           action("下一题", () => examJump(exam.index + 1), "primary", exam.index + 1 === exam.queue.length))),
-      questionMap(exam.queue, exam.index, "exam", (_, qid) => exam.selected[qid] ? "marked" : "open", examJump),
+      questionMap(exam.queue, exam.index, screen, (_, qid) => exam.selected[qid] ? "marked" : "open", examJump),
       node("p", { class: "keyboard-tip" }, node("kbd", {}, "A–E"), " 选项　", node("kbd", {}, "← →"), " 切题"))];
   }
 
@@ -1793,7 +2576,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
     const unanswered = paper.length - Object.keys(exam.selected).length;
     const correct = paper.length - missed.length;
     return [
-      page("模拟成绩", "每题 1 分，按整题判分。"),
+      page("模拟成绩", "每题 1 分，按整题判分。" + (exam.orders ? "复盘按原题顺序展示选项。" : "")),
       node("div", { class: "round-stats" }, stat("得分", correct, paper.length),
         stat("答错", missed.length - unanswered), stat("未答", unanswered)),
       node("div", { class: "study-actions" }, action("再组一份试卷", () => goto("exam")),
@@ -1805,7 +2588,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
   }
 
   function exportBackup() {
-    const payload = Sprint.buildBackup(bank, state.events, state.starred);
+    const payload = Sprint.buildBackup(bank, state.events, state.starred, state.memory);
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload)], { type: "application/json" }));
     const download = node("a", { href: url, download: "马原刷题进度.json" });
     document.body.append(download);
@@ -1968,12 +2751,13 @@ if (typeof module !== "undefined") module.exports = Sprint;
         settingSelect("font", "字号", [["16", "标准"], ["18", "大"], ["20", "特大"]]),
         settingSelect("recovery", "薄弱题移出条件", [[1, "间隔答对 1 次"], [2, "间隔答对 2 次"], [3, "间隔答对 3 次"], [4, "间隔答对 4 次"]], Number),
         node("label", { class: "field" }, "考试日期", date)),
-      node("label", { class: "unsure prefs-switch" }, autoNext, "确定答对时自动跳到下一题"));
+      node("div", { class: "study-settings" },
+        node("label", { class: "unsure" }, autoNext, "确定答对时自动跳到下一题"), shuffleSwitch(), reminderSwitch()));
   }
 
   function resetStudyData() {
-    if (!window.confirm("清空此浏览器中的作答记录、收藏和续做位置？")) return;
-    if (!window.confirm("确定清空？只有之前导出的备份可以恢复其中的作答和收藏。")) return;
+    if (!window.confirm("清空此浏览器中的作答记录、收藏、背题标记和续做位置？")) return;
+    if (!window.confirm("确定清空？只有之前导出的备份可以恢复其中的作答、收藏和背题标记。")) return;
     state = { ...blankState(), settings: state.settings };
     save();
     message = "已清空本地练习进度。";
@@ -1987,12 +2771,16 @@ if (typeof module !== "undefined") module.exports = Sprint;
       const parsed = JSON.parse(await file.text());
       const merged = Sprint.mergeBackup(bank, state.events, parsed);
       const starred = Sprint.mergeStarred(bank, state.starred, parsed);
+      const memory = Sprint.mergeMemory(bank, state.memory, parsed);
+      const marks = Object.keys(memory).filter(id => memory[id] !== state.memory[id]).length;
       const extra = merged.length - state.events.length;
       const newcomers = starred.length - state.starred.length;
-      const parts = [extra ? extra + " 条作答记录" : null, newcomers ? newcomers + " 道收藏" : null].filter(Boolean);
+      const parts = [extra ? extra + " 条作答记录" : null, newcomers ? newcomers + " 道收藏" : null,
+        marks ? marks + " 个背题标记" : null].filter(Boolean);
       if (parts.length && window.confirm("合并 " + parts.join("和") + " 到当前进度？")) {
         state.events = merged;
         state.starred = starred;
+        state.memory = memory;
         save();
         message = "已合并 " + parts.join("和") + "。";
       } else {
@@ -2009,7 +2797,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
       page("设置", "调整刷题偏好，管理这台设备的练习进度。"),
       preferences(),
       node("section", { class: "panel" }, node("h2", {}, "进度备份"),
-        node("p", {}, "进度自动保存在浏览器里。换设备时，可导出作答记录和收藏。"),
+        node("p", {}, "进度自动保存在浏览器里。换设备时，可导出作答记录、收藏和背题标记。"),
         action("导出进度", exportBackup, "secondary"),
         node("label", { class: "file-input" }, "导入进度备份",
           node("input", { type: "file", class: "file-input", accept: ".json,application/json", onchange: importBackup })),
@@ -2022,16 +2810,24 @@ if (typeof module !== "undefined") module.exports = Sprint;
   }
 
   function render() {
+    clearTimeout(readingTimer);
     const route = currentRoute();
+    const previousScreen = screen;
     const missingRound = route === "practice" && !state.round;
     const missingSummary = route === "summary" && !state.summary;
     const missingStudy = route === "flashcards" && !state.study;
     const missingStudyQuiz = (route === "study-quiz" && !state.studyQuiz) || (route === "study-result" && !state.studyQuizResult);
     const missingExam = route === "exam-taking" && (!state.exam || state.exam.finished);
     screen = missingRound || missingSummary ? "home" : missingStudy || missingStudyQuiz ? "study" : missingExam ? "exam" : route;
+    if (route === "cram-run" || route === "cram-result") {
+      screen = !state.cram ? "cram" : state.cram.finished ? "cram-result" : "cram-run";
+    }
+    if (screen !== previousScreen) activeItem = null;
+    if (screen !== "flashcards" && !(screen === "cram-run" && state.cram.round.kind === "speed")) autoReading = false;
     const views = { home, chapters, weak: weakList, practice, summary: roundSummary, settings: settingsPage, analysis: analysisPage,
       starred: starredList, search: searchPage, random: randomPicker, study: studyPicker, flashcards,
-      "study-quiz": practice, "study-result": studyQuizResult,
+      "study-quiz": practice, "study-result": studyQuizResult, contrasts: contrastPage,
+      cram: cramPage, "cram-run": cramRun, "cram-result": cramResult,
       exam: examPicker, "exam-taking": examTaking, "exam-result": examResult };
     for (const item of document.querySelectorAll("button[data-nav]")) {
       if (item.dataset.nav === screen) item.setAttribute("aria-current", "page");
@@ -2050,6 +2846,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
       return;
     }
     questionById = new Map(bank.questions.map(q => [q.id, q]));
+    contrasts = Sprint.contrastIndex(bank.questions);
     storageKey = progressKey(bank.revision);
     state = readState();
     applyAppearance();
@@ -2072,15 +2869,17 @@ if (typeof module !== "undefined") module.exports = Sprint;
           event.target.closest?.("input:not([type=checkbox]),select,textarea,summary,[contenteditable]")) return;
       const key = event.key.toUpperCase();
       const direction = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
-      if (screen === "flashcards" && !state.study.finished) {
+      const phase = screen === "cram-run" ? state.cram.round.kind : null;
+      if ((screen === "flashcards" && !state.study.finished) || phase === "speed") {
         if (direction || (event.key === "Enter" && !event.target.closest?.("button"))) {
           event.preventDefault();
-          moveStudy(direction || 1);
+          if (phase === "speed") moveCramCard(direction || 1);
+          else moveStudy(direction || 1);
         }
         return;
       }
-      if (screen === "exam-taking") {
-        const exam = state.exam;
+      if (screen === "exam-taking" || phase === "exam") {
+        const exam = activeExam();
         if (direction) {
           event.preventDefault();
           examJump(exam.index + direction);
@@ -2090,7 +2889,7 @@ if (typeof module !== "undefined") module.exports = Sprint;
         }
         return;
       }
-      if (screen !== "practice" && screen !== "study-quiz") return;
+      if (screen !== "practice" && screen !== "study-quiz" && !phase) return;
       const round = practiceRound();
       const question = questionById.get(round.queue[round.index]);
       if (direction) {
@@ -2114,8 +2913,22 @@ if (typeof module !== "undefined") module.exports = Sprint;
         }
       }
     });
-    checkExamClock();
-    window.setInterval(checkExamClock, 1000);
+    function updateClocks() {
+      checkExamClock();
+      checkCramClock();
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        clearTimeout(readingTimer);
+        autoReading = false;
+        activeItem = null;
+      } else {
+        updateClocks();
+        if (["flashcards", "practice", "study-quiz", "cram-run"].includes(screen)) render();
+      }
+    });
+    updateClocks();
+    window.setInterval(updateClocks, 1000);
     render();
   }
 
